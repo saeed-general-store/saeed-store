@@ -5,52 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saeed General Store</title>
 <style>
+:root{--primary:#166534;--primary-dark:#052E16;--accent:#16A34A;--bg:#F0FDF4;--card:#ffffff;--text:#1a1a1a;--border:#DCFCE7;--muted:#888;--pattern:none}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#F0FDF4;padding-bottom:90px}
-.top{background:#052E16;color:#fff;padding:14px;text-align:center}
+body{background:var(--bg);color:var(--text);padding-bottom:90px;transition:.3s}
+body.dark{--bg:#0F0F0F;--card:#1C1C1C;--text:#EDEDED;--border:#333;--muted:#999}
+body.dark input,body.dark select,body.dark textarea{background:#222;color:#fff;border-color:#444}
+body.dark .card,body.dark .related-card,body.dark .modal-box{background:#1C1C1C;border-color:#333}
+.top{background:var(--primary-dark);color:#fff;padding:14px;text-align:center;position:relative}
 .top h1{font-size:20px;font-weight:900}.top p{font-size:11px;color:#BBF7D0}
+.theme-btn{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 11px;border-radius:20px;cursor:pointer;font-size:14px}
 .wrap{max-width:950px;margin:0 auto;padding:12px}
-.search{width:100%;padding:12px;border:1.5px solid #BBF7D0;border-radius:20px;outline:none;font-size:14px;margin:10px 0}
+.search{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:20px;outline:none;font-size:14px;margin:10px 0;background:var(--card);color:var(--text)}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0;white-space:nowrap}
-.cat{padding:8px 14px;border-radius:20px;border:1.5px solid #BBF7D0;background:#fff;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
-.cat.active{background:#166534;color:#fff}
-.event-banner{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #FDE68A;margin:12px 0}
+.cat{padding:8px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+.cat.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.event-banner{background:var(--card);border-radius:16px;overflow:hidden;border:2px solid var(--accent);margin:12px 0}
+.event-banner.ajrak{border:4px solid #9A1B1E;background:repeating-linear-gradient(45deg,#9A1B1E 0 12px,#1E40AF 12px 24px,#fff 24px 28px,#9A1B1E 28px 40px)}
+.event-banner.ajrak .event-body{background:#fff;color:#111;border-radius:10px;margin:8px}
+.event-banner.balochi{border:4px solid #D4AF37}
+.event-banner.black{background:#000;border-color:#333;color:#fff}
+.event-banner.black .event-body b,.event-banner.black .event-body p{color:#fff}
 .event-banner img{width:100%;height:170px;object-fit:contain;background:#fff;display:block}
 .event-body{padding:12px}
-.event-body b{font-size:16px;color:#052E16}
-.event-body p{font-size:13px;color:#666;margin:4px 0}
-.event-offer{display:inline-block;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:6px}
+.event-body b{font-size:16px;color:var(--primary-dark)}body.dark .event-body b{color:#fff}
+.event-body p{font-size:13px;color:var(--muted);margin:4px 0}
+.event-offer{display:inline-block;background:var(--accent);color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#fff;border-radius:16px;padding:10px;border:1px solid #DCFCE7;position:relative;cursor:pointer}
+.card{background:var(--card);border-radius:16px;padding:10px;border:1px solid var(--border);position:relative;cursor:pointer}
 .card img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px}
-.card .emoji{font-size:50px;text-align:center;padding:30px 0;background:#F0FDF4;border-radius:12px}
+.card .emoji{font-size:50px;text-align:center;padding:30px 0;background:var(--bg);border-radius:12px}
 .card b{font-size:14px;display:block;margin-top:6px}
-.card .price{color:#166534;font-weight:900;font-size:15px}
+.card .price{color:var(--primary);font-weight:900;font-size:15px}
 .card .old{text-decoration:line-through;color:#999;font-size:12px;font-weight:400;margin-left:5px}
-.card .small{font-size:11px;color:#888}
-.card .stock{font-size:11px;font-weight:700;color:#166534}
+.card .small{font-size:11px;color:var(--muted)}
+.card .stock{font-size:11px;font-weight:700;color:var(--primary)}
 .card .stock.out{color:#DC2626}
-.btn{width:100%;background:#166534;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:6px}
-.variant{width:100%;padding:8px;border:1.5px solid #BBF7D0;border-radius:10px;margin-top:6px;font-size:13px}
-.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#052E16;color:#fff;padding:12px;display:none;justify-content:space-between;align-items:center;z-index:40;box-shadow:0 -4px 15px rgba(0,0,0,0.2)}
+.off-badge{position:absolute;top:8px;left:8px;background:#DC2626;color:#fff;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;z-index:2}
+.btn{width:100%;background:var(--primary);color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:6px}
+.variant{width:100%;padding:8px;border:1.5px solid var(--border);border-radius:10px;margin-top:6px;font-size:13px;background:var(--card);color:var(--text)}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:var(--primary-dark);color:#fff;padding:12px;display:none;justify-content:space-between;align-items:center;z-index:40;box-shadow:0 -4px 15px rgba(0,0,0,0.2)}
 .cart-bar.show{display:flex}
-.cart-bar button{background:#16A34A;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cart-bar button{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer;white-space:nowrap}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px 18px 60px;max-height:92vh;overflow:auto}
-.close{float:right;cursor:pointer;font-size:22px;font-weight:900;color:#166534}
-input,textarea,select{width:100%;padding:12px;border:1.5px solid #BBF7D0;border-radius:12px;margin:6px 0;font-size:14px;outline:none}
+.modal-box{background:var(--card);width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px 18px 60px;max-height:92vh;overflow:auto;color:var(--text)}
+.close{float:right;cursor:pointer;font-size:22px;font-weight:900;color:var(--primary)}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;margin:6px 0;font-size:14px;outline:none;background:var(--card);color:var(--text)}
 .detail-img{width:100%;height:280px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #eee}
-.variant-btn{padding:9px 14px;border-radius:20px;border:1.5px solid #BBF7D0;background:#fff;cursor:pointer;font-size:13px;font-weight:700;margin:4px 4px 0 0}
-.variant-btn.active{background:#166534;color:#fff;border-color:#166534}
+.variant-btn{padding:9px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px;font-weight:700;margin:4px 4px 0 0}
+.variant-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.related-card{background:#fff;border:1px solid #DCFCE7;border-radius:14px;padding:8px;cursor:pointer}
+.related-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px;cursor:pointer}
 .related-card img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:10px}
 .related-card b{font-size:13px}
 </style>
 </head>
 <body>
-<div class="top"><h1>SAEED General Store</h1><p>Fresh • Sasta • Fast Delivery</p></div>
+<div class="top"><button class="theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()">🌙</button><h1>SAEED General Store</h1><p>Fresh • Sasta • Fast Delivery</p></div>
 <div class="wrap">
 <input class="search" id="searchInput" placeholder="🔍 Search - Jese: Daal, Cable, Atta..." oninput="onSearch(this.value)">
 <div class="cats" id="catsBar"></div>
@@ -69,14 +80,76 @@ try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); win
 </script>
 <script>
 function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+// ===== SAME PRESET EVENTS AS ADMIN =====
+const PRESET_EVENTS=[
+{id:'ramadan',title:'Ramadan Sale',cat:'Muslim',type:'sale',discount:15,desc:'Ramadan Mubarak - Sab Kuch Sasta',primary:'#065F46',dark:'#022C22',accent:'#D4AF37',pattern:'ramadan'},
+{id:'eid-fitr',title:'Eid-ul-Fitr',cat:'Muslim',type:'sale',discount:20,desc:'Meethi Eid - Meethi Bachat',primary:'#166534',dark:'#052E16',accent:'#F59E0B',pattern:'eid'},
+{id:'eid-adha',title:'Eid-ul-Adha',cat:'Muslim',type:'sale',discount:20,desc:'Bari Eid - Bari Bachat',primary:'#7C2D12',dark:'#431407',accent:'#F59E0B',pattern:'eid'},
+{id:'shab-barat',title:'Shab-e-Barat',cat:'Muslim',type:'remembrance',discount:0,desc:'Duaon Ki Raat',primary:'#1E293B',dark:'#0F172A',accent:'#94A3B8',pattern:'plain'},
+{id:'shab-miraj',title:'Shab-e-Miraj',cat:'Muslim',type:'remembrance',discount:0,desc:'Mubarak Raat',primary:'#1E293B',dark:'#0F172A',accent:'#94A3B8',pattern:'plain'},
+{id:'milad',title:'Eid Milad-un-Nabi ﷺ',cat:'Muslim',type:'sale',discount:10,desc:'Jashn-e-Milad - Rehmaton Ki Barish',primary:'#14532D',dark:'#052E16',accent:'#FDE68A',pattern:'milad'},
+{id:'muharram',title:'Muharram - 9 & 10',cat:'Muslim',type:'remembrance',discount:0,desc:'Yaad-e-Hussain - Sabar Aur Qurbani',primary:'#111111',dark:'#000000',accent:'#666666',pattern:'plain'},
+{id:'jumma',title:'Jumma Sale',cat:'Muslim',type:'sale',discount:10,desc:'Jumma Mubarak Offer',primary:'#166534',dark:'#052E16',accent:'#16A34A',pattern:'plain'},
+{id:'christmas',title:'Christmas',cat:'Christian',type:'sale',discount:20,desc:'Merry Christmas - Sab Ke Liye Khushiyan',primary:'#991B1B',dark:'#450A0A',accent:'#16A34A',pattern:'christmas'},
+{id:'easter',title:'Easter',cat:'Christian',type:'sale',discount:15,desc:'Happy Easter',primary:'#7C3AED',dark:'#2E1065',accent:'#F59E0B',pattern:'plain'},
+{id:'good-friday',title:'Good Friday',cat:'Christian',type:'remembrance',discount:0,desc:'A Day of Prayer & Respect',primary:'#111111',dark:'#000000',accent:'#666666',pattern:'plain'},
+{id:'new-year',title:'New Year Sale',cat:'Christian',type:'sale',discount:25,desc:'Naya Saal - Nayi Bachat',primary:'#1E40AF',dark:'#172554',accent:'#F59E0B',pattern:'plain'},
+{id:'diwali',title:'Diwali',cat:'Hindu',type:'sale',discount:15,desc:'Diwali Mubarak - Roshniyon Ka Tehwar',primary:'#9A3412',dark:'#431407',accent:'#F59E0B',pattern:'diwali'},
+{id:'holi',title:'Holi',cat:'Hindu',type:'sale',discount:10,desc:'Rangon Ka Tehwar',primary:'#DB2777',dark:'#500724',accent:'#F59E0B',pattern:'holi'},
+{id:'azadi',title:'14 August - Azadi Day',cat:'National',type:'sale',discount:14,desc:'Azadi Mubarak - Pakistan Zindabad',primary:'#166534',dark:'#052E16',accent:'#FFFFFF',pattern:'azadi'},
+{id:'pakistan-day',title:'23 March - Pakistan Day',cat:'National',type:'sale',discount:23,desc:'Pakistan Day - Fakhar Se Pakistani',primary:'#166534',dark:'#052E16',accent:'#FFFFFF',pattern:'azadi'},
+{id:'defence-day',title:'6 September - Defence Day',cat:'National',type:'remembrance',discount:0,desc:'Shaheedon Ko Salam',primary:'#111111',dark:'#000000',accent:'#166534',pattern:'plain'},
+{id:'quaid-day',title:'25 Dec - Quaid-e-Azam Day',cat:'National',type:'remembrance',discount:0,desc:'Quaid-e-Azam - Aik Azm, Aik Soch',primary:'#1E3A8A',dark:'#172554',accent:'#FFFFFF',pattern:'plain'},
+{id:'iqbal-day',title:'9 Nov - Iqbal Day',cat:'National',type:'sale',discount:9,desc:'Allama Iqbal - Khudi Ka Paigham',primary:'#0F766E',dark:'#134E4A',accent:'#F59E0B',pattern:'plain'},
+{id:'aps-black-day',title:'16 Dec - APS Black Day 🖤',cat:'Remembrance',type:'remembrance',discount:0,desc:'APS Ke Shaheed Bachon Ko Salam - Hum Tumhe Nahi Bhoole',primary:'#000000',dark:'#000000',accent:'#333333',pattern:'black'},
+{id:'sindhi-day',title:'Sindhi Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Sindhi Topi Ajrak - Jiye Sindh',primary:'#9A1B1E',dark:'#450A0A',accent:'#1E40AF',pattern:'ajrak'},
+{id:'punjabi-day',title:'Punjabi Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Punjabi Rang - Balle Balle',primary:'#EAB308',dark:'#713F12',accent:'#DB2777',pattern:'phulkari'},
+{id:'baloch-day',title:'Baloch Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Balochi Fakhar - Balochistan Zindabad',primary:'#78350F',dark:'#292524',accent:'#D4AF37',pattern:'balochi'},
+{id:'pashtun-day',title:'Pashtun Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Pashtun Fakhar - Pakhtunkhwa Zindabad',primary:'#14532D',dark:'#052E16',accent:'#F59E0B',pattern:'pashtun'},
+{id:'muhajir-day',title:'Muhajir Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Muhajir Saqafat - Karachi Ki Jaan',primary:'#0E7490',dark:'#164E63',accent:'#F59E0B',pattern:'plain'},
+{id:'kashmiri-day',title:'Kashmiri Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Kashmir Banega Pakistan',primary:'#065F46',dark:'#022C22',accent:'#DC2626',pattern:'plain'},
+{id:'gilgit-day',title:'Gilgit-Baltistan Day',cat:'Culture',type:'culture',discount:10,desc:'Paharon Ki Khubsurti',primary:'#1D4ED8',dark:'#172554',accent:'#FFFFFF',pattern:'plain'},
+{id:'saraiki-day',title:'Saraiki Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Saraiki Waseb - Meethi Boli',primary:'#7C2D12',dark:'#431407',accent:'#FDE68A',pattern:'plain'},
+{id:'hazara-day',title:'Hazara Culture Day',cat:'Culture',type:'culture',discount:10,desc:'Hazara Saqafat Zindabad',primary:'#6D28D9',dark:'#2E1065',accent:'#F59E0B',pattern:'plain'},
+{id:'winter',title:'Winter Sale',cat:'Season',type:'sale',discount:30,desc:'Sardi Ki Bari Bachat',primary:'#1E40AF',dark:'#172554',accent:'#93C5FD',pattern:'plain'},
+{id:'summer',title:'Summer Sale',cat:'Season',type:'sale',discount:25,desc:'Garmi Me Thandi Bachat',primary:'#EA580C',dark:'#7C2D12',accent:'#FDE68A',pattern:'plain'},
+{id:'wedding',title:'Wedding Season Sale',cat:'Season',type:'sale',discount:15,desc:'Shadi Season - Sab Kuch Sasta',primary:'#BE185D',dark:'#500724',accent:'#F59E0B',pattern:'plain'},
+{id:'school',title:'Back To School',cat:'Season',type:'sale',discount:12,desc:'School Khul Gaya - Bachat Shuru',primary:'#2563EB',dark:'#1E3A8A',accent:'#F59E0B',pattern:'plain'},
+{id:'sale-11',title:'11.11 Sale',cat:'Season',type:'sale',discount:11,desc:'11.11 - Sab Se Bari Sale',primary:'#7C3AED',dark:'#2E1065',accent:'#F59E0B',pattern:'plain'},
+{id:'sale-12',title:'12.12 Sale',cat:'Season',type:'sale',discount:12,desc:'12.12 - Saal Ki Aakhri Sale',primary:'#DC2626',dark:'#450A0A',accent:'#F59E0B',pattern:'plain'},
+];
 let products=JSON.parse(localStorage.getItem('saeed_products')||'[]');
 let categories=JSON.parse(localStorage.getItem('saeed_cats')||'[]');
 let events=JSON.parse(localStorage.getItem('saeed_events')||'[]');
 let deliveryCharge=parseInt(localStorage.getItem('saeed_delivery')||'100')||100;
 let cart=JSON.parse(localStorage.getItem('saeed_cart')||'[]');
 let searchQ='', activeCat='All', selectedVariantIdx=-1, currentDetailIdx=-1;
+let activeEvent=null;
 if(!products.length){ products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}]; }
 if(!categories.length){ categories=["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"]; }
+function getActiveEventFromState(state){
+  if(!state) return null;
+  let found=PRESET_EVENTS.find(ev=> state[ev.id] && state[ev.id].active);
+  if(!found) return null;
+  let o=state[found.id];
+  if(found.type==='remembrance') return {...found, discount:0, desc:o.desc||found.desc};
+  return {...found, discount:o.discount??found.discount, desc:o.desc||found.desc};
+}
+function applyTheme(){
+  let dark=localStorage.getItem('saeed_dark_mode')==='true';
+  document.body.classList.toggle('dark',dark);
+  let btn=document.getElementById('themeToggleBtn'); if(btn) btn.innerText=dark?'☀️':'🌙';
+  let root=document.documentElement;
+  if(activeEvent){ root.style.setProperty('--primary',activeEvent.primary); root.style.setProperty('--primary-dark',activeEvent.dark); root.style.setProperty('--accent',activeEvent.accent); }
+  else { root.style.setProperty('--primary','#166534'); root.style.setProperty('--primary-dark','#052E16'); root.style.setProperty('--accent','#16A34A'); }
+}
+function toggleDarkMode(){ let cur=localStorage.getItem('saeed_dark_mode')==='true'; localStorage.setItem('saeed_dark_mode',String(!cur)); applyTheme(); }
+function getDiscounted(price){
+  if(!activeEvent) return price;
+  if(activeEvent.type==='remembrance') return price;
+  if(!activeEvent.discount) return price;
+  return Math.round(price * (100 - activeEvent.discount)/100);
+}
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 function lev(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
 function smartMatch(name,query){
@@ -95,35 +168,46 @@ async function loadAll(){
       let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
       if(s.exists()){ let d=s.data(); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
       let e=await getDoc(doc(window.fbDb,"saeed_data","events"));
-      if(e.exists() && e.data().events){ events=e.data().events; localStorage.setItem('saeed_events',JSON.stringify(events)); }
+      if(e.exists()){
+        if(e.data().eventState){ activeEvent=getActiveEventFromState(e.data().eventState); localStorage.setItem('saeed_event_state',JSON.stringify(e.data().eventState)); }
+        else if(e.data().activeEvent){ activeEvent=e.data().activeEvent; }
+        if(e.data().darkMode!==undefined) localStorage.setItem('saeed_dark_mode',String(e.data().darkMode));
+        if(e.data().events){ events=e.data().events; localStorage.setItem('saeed_events',JSON.stringify(events)); }
+      }
     }catch(err){}
   }
-  renderCats(); renderEvents(); renderProducts(); updateCartBar();
+  try{ let st=JSON.parse(localStorage.getItem('saeed_event_state')||'null'); if(st && !activeEvent) activeEvent=getActiveEventFromState(st); }catch(e){}
+  applyTheme(); renderCats(); renderEvents(); renderProducts(); updateCartBar();
 }
-function renderCats(){
-  let all=['All',...categories];
-  document.getElementById('catsBar').innerHTML=all.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');
-}
+function renderCats(){ let all=['All',...categories]; document.getElementById('catsBar').innerHTML=all.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join(''); }
 function setCat(c){ activeCat=c; renderCats(); renderProducts(); }
 function renderEvents(){
-  let activeEvents=events.filter(e=>e.active===true || e.active==='true' || e.active===undefined);
   let box=document.getElementById('eventsBox');
-  if(!activeEvents.length){ box.innerHTML=''; return; }
-  box.innerHTML=activeEvents.map(e=>`<div class="event-banner">${e.img?`<img src="${esc(e.img)}">`:''}<div class="event-body"><b>🎉 ${esc(e.title)}</b><p>${esc(e.desc||'')}</p><span class="small">${esc(e.date||'')}</span><br>${e.offer?`<span class="event-offer">${esc(e.offer)}</span>`:''}</div></div>`).join('');
+  if(!activeEvent){ box.innerHTML=''; return; }
+  let ev=activeEvent;
+  let patternClass='';
+  if(ev.pattern==='ajrak') patternClass='ajrak';
+  else if(ev.pattern==='balochi') patternClass='balochi';
+  else if(ev.pattern==='black' || ev.type==='remembrance') patternClass='black';
+  let offerText=ev.type==='remembrance' ? '🖤 Respect - No Sale Today' : `🎉 ${ev.discount}% OFF - Poori Site Pe`;
+  box.innerHTML=`<div class="event-banner ${patternClass}"><div class="event-body"><b>${esc(ev.title)}</b><p>${esc(ev.desc||'')}</p><span class="event-offer">${offerText}</span></div></div>`;
 }
 function renderProducts(){
   let filtered=products.filter(p=> smartMatch(p.name,searchQ) && (activeCat==='All' || p.cat===activeCat) );
   let grid=document.getElementById('prodGrid');
   document.getElementById('emptyMsg').style.display=filtered.length?'none':'block';
+  let showOff=activeEvent && activeEvent.type!=='remembrance' && activeEvent.discount>0;
   grid.innerHTML=filtered.map((p,i)=>{
     let idx=products.indexOf(p);
+    let discPrice=getDiscounted(p.price);
     let imgHtml=p.img?`<img src="${esc(p.img)}" onclick="openProduct(${idx})">`:`<div class="emoji" onclick="openProduct(${idx})">${p.emoji||'📦'}</div>`;
     let variantHtml='';
     if(p.variants && p.variants.length){
-      variantHtml=`<select class="variant" id="var-${idx}" onclick="event.stopPropagation()"><option value="-1">${esc(p.name)} - Rs ${p.price}</option>${p.variants.map((v,vi)=>`<option value="${vi}">${esc(v.label)} - Rs ${v.price}</option>`).join('')}</select>`;
+      variantHtml=`<select class="variant" id="var-${idx}" onclick="event.stopPropagation()"><option value="-1">${esc(p.name)} - Rs ${discPrice}</option>${p.variants.map((v,vi)=>`<option value="${vi}">${esc(v.label)} - Rs ${getDiscounted(v.price)}</option>`).join('')}</select>`;
     }
     let stockHtml=(p.stock||0)<=0?`<span class="stock out">Out of Stock</span>`:`<span class="stock">Stock: ${p.stock}</span>`;
-    return `<div class="card"><div onclick="openProduct(${idx})">${imgHtml}<b>${esc(p.name)}</b><span class="small">${esc(p.cat)}</span><br><span class="price">Rs ${p.price}</span>${p.oldPrice?`<span class="old">Rs ${p.oldPrice}</span>`:''}<br><span class="small">${esc(p.desc||'')}</span><br>${stockHtml}</div>${variantHtml}<button class="btn" onclick="event.stopPropagation();addToCart(${idx})" ${(p.stock||0)<=0?'disabled style="background:#ccc"':''}>+ Add to Cart</button></div>`;
+    let priceHtml=showOff?`<span class="price">Rs ${discPrice}</span><span class="old">Rs ${p.price}</span>`:`<span class="price">Rs ${p.price}</span>${p.oldPrice?`<span class="old">Rs ${p.oldPrice}</span>`:''}`;
+    return `<div class="card">${showOff?`<span class="off-badge">${activeEvent.discount}% OFF</span>`:''}<div onclick="openProduct(${idx})">${imgHtml}<b>${esc(p.name)}</b><span class="small">${esc(p.cat)}</span><br>${priceHtml}<br><span class="small">${esc(p.desc||'')}</span><br>${stockHtml}</div>${variantHtml}<button class="btn" onclick="event.stopPropagation();addToCart(${idx})" ${(p.stock||0)<=0?'disabled style="background:#ccc"':''}>+ Add to Cart</button></div>`;
   }).join('');
 }
 function onSearch(v){ searchQ=v; renderProducts(); }
@@ -132,11 +216,12 @@ function addToCart(idx, useDetailVariant){
   let vIdx=-1;
   if(useDetailVariant){ vIdx=selectedVariantIdx; }
   else { let sel=document.getElementById('var-'+idx); vIdx=sel?parseInt(sel.value):-1; }
-  let name=p.name, price=p.price, img=p.img||'';
-  if(vIdx>=0 && p.variants && p.variants[vIdx]){ let v=p.variants[vIdx]; name=p.name+' ('+v.label+')'; price=v.price; if(v.img) img=v.img; }
+  let name=p.name, origPrice=p.price, img=p.img||'';
+  if(vIdx>=0 && p.variants && p.variants[vIdx]){ let v=p.variants[vIdx]; name=p.name+' ('+v.label+')'; origPrice=v.price; if(v.img) img=v.img; }
+  let price=getDiscounted(origPrice);
   let found=cart.find(c=>c.name===name && c.price===price);
   if(found) found.qty++;
-  else cart.push({name:name,price:price,qty:1,img:img});
+  else cart.push({name:name,price:price,origPrice:origPrice,qty:1,img:img});
   localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar();
 }
 function addToCartFromDetail(){ addToCart(currentDetailIdx, true); closeModal('detailModal'); }
@@ -145,26 +230,32 @@ function selectVariant(vi){
   let p=products[currentDetailIdx];
   let imgEl=document.getElementById('detailImg');
   let priceEl=document.getElementById('detailPrice');
-  if(vi===-1){ if(imgEl && p.img) imgEl.src=p.img; if(priceEl) priceEl.innerText='Rs '+p.price; }
-  else { let v=p.variants[vi]; if(imgEl && v.img) imgEl.src=v.img; if(priceEl) priceEl.innerText='Rs '+v.price; }
+  let basePrice=vi===-1?p.price:p.variants[vi].price;
+  let discPrice=getDiscounted(basePrice);
+  if(priceEl) priceEl.innerHTML= (activeEvent && activeEvent.type!=='remembrance' && activeEvent.discount>0) ? `Rs ${discPrice} <s style="color:#999;font-size:14px">Rs ${basePrice}</s> <span style="background:#DC2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px">${activeEvent.discount}% OFF</span>` : `Rs ${basePrice}`;
+  if(vi===-1){ if(imgEl && p.img) imgEl.src=p.img; }
+  else { let v=p.variants[vi]; if(imgEl && v.img) imgEl.src=v.img; }
   document.querySelectorAll('.variant-btn').forEach((b,i)=>{ b.classList.toggle('active', (i===0 && vi===-1) || (i>0 && p.variants[i-1] && vi===i-1)); });
 }
 function openProduct(idx){
   currentDetailIdx=idx; selectedVariantIdx=-1;
   let p=products[idx];
   let related=products.filter((x,i)=> x.cat===p.cat && i!==idx).slice(0,6);
+  let discPrice=getDiscounted(p.price);
+  let showOff=activeEvent && activeEvent.type!=='remembrance' && activeEvent.discount>0;
   let variantBtns='';
   if(p.variants && p.variants.length){
-    variantBtns=`<div style="margin-top:10px"><b>Variants:</b><br><button class="variant-btn active" onclick="selectVariant(-1)">${esc(p.name)} - Rs ${p.price}</button>${p.variants.map((v,vi)=>`<button class="variant-btn" onclick="selectVariant(${vi})">${esc(v.label)} - Rs ${v.price}</button>`).join('')}</div>`;
+    variantBtns=`<div style="margin-top:10px"><b>Variants:</b><br><button class="variant-btn active" onclick="selectVariant(-1)">${esc(p.name)} - Rs ${getDiscounted(p.price)}</button>${p.variants.map((v,vi)=>`<button class="variant-btn" onclick="selectVariant(${vi})">${esc(v.label)} - Rs ${getDiscounted(v.price)}</button>`).join('')}</div>`;
   }
-  let relatedHtml=related.length?`<h3 style="margin-top:16px;font-size:16px">Same Category - ${esc(p.cat)}</h3><div class="related-grid">${related.map((r,ri)=>{ let rIdx=products.indexOf(r); return `<div class="related-card" onclick="openProduct(${rIdx})">${r.img?`<img src="${esc(r.img)}">`:`<div style="font-size:40px;text-align:center;padding:20px">${r.emoji||'📦'}</div>`}<b>${esc(r.name)}</b><br><span style="color:#166534;font-weight:800">Rs ${r.price}</span></div>`}).join('')}</div>`:'';
+  let relatedHtml=related.length?`<h3 style="margin-top:16px;font-size:16px">Same Category - ${esc(p.cat)}</h3><div class="related-grid">${related.map((r,ri)=>{ let rIdx=products.indexOf(r); return `<div class="related-card" onclick="openProduct(${rIdx})">${r.img?`<img src="${esc(r.img)}">`:`<div style="font-size:40px;text-align:center;padding:20px">${r.emoji||'📦'}</div>`}<b>${esc(r.name)}</b><br><span style="color:var(--primary);font-weight:800">Rs ${getDiscounted(r.price)}</span>${showOff?` <s style="color:#999;font-size:11px">Rs ${r.price}</s>`:''}</div>`}).join('')}</div>`:'';
   document.getElementById('detailContent').innerHTML=`
-    ${p.img?`<img id="detailImg" class="detail-img" src="${esc(p.img)}">`:`<div style="font-size:80px;text-align:center;padding:40px;background:#F0FDF4;border-radius:14px">${p.emoji||'📦'}</div>`}
+    ${p.img?`<img id="detailImg" class="detail-img" src="${esc(p.img)}">`:`<div style="font-size:80px;text-align:center;padding:40px;background:var(--bg);border-radius:14px">${p.emoji||'📦'}</div>`}
     <h2 style="margin-top:10px">${esc(p.name)}</h2>
     <span class="small">${esc(p.cat)}</span><br>
-    <b id="detailPrice" style="font-size:20px;color:#166534">Rs ${p.price}</b> ${p.oldPrice?`<s style="color:#999">Rs ${p.oldPrice}</s>`:''}
-    <p style="font-size:14px;color:#555;margin:8px 0">${esc(p.desc||'')}</p>
-    <span style="font-size:13px;font-weight:700;color:#166534">Stock: ${p.stock||0}</span>
+    <span id="detailPrice"><b style="font-size:20px;color:var(--primary)">Rs ${discPrice}</b> ${showOff?`<s style="color:#999">Rs ${p.price}</s> <span style="background:#DC2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px">${activeEvent.discount}% OFF</span>`:p.oldPrice?`<s style="color:#999">Rs ${p.oldPrice}</s>`:''}</span>
+    ${activeEvent && activeEvent.type!=='remembrance' && activeEvent.discount>0?`<br><span style="font-size:12px;font-weight:700;color:#DC2626">🎉 ${esc(activeEvent.title)} - ${activeEvent.discount}% OFF Laga Hua Hai</span>`:''}
+    <p style="font-size:14px;color:var(--muted);margin:8px 0">${esc(p.desc||'')}</p>
+    <span style="font-size:13px;font-weight:700;color:var(--primary)">Stock: ${p.stock||0}</span>
     ${variantBtns}
     <button class="btn" onclick="addToCartFromDetail()" ${(p.stock||0)<=0?'disabled style="background:#ccc"':''}>+ Add to Cart</button>
     ${relatedHtml}
@@ -184,7 +275,11 @@ function openCart(){
   let box=document.getElementById('cartItems');
   if(!cart.length){ box.innerHTML='<p>Cart Khali Hai</p>'; }
   else{
-    box.innerHTML=cart.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><span><b>${esc(c.name)}</b><br><span class="small">Rs ${c.price} x ${c.qty}</span></span><span style="display:flex;gap:6px;align-items:center"><button onclick="changeQty(${i},-1)" style="width:28px;height:28px;border:none;border-radius:8px;background:#F0FDF4;font-weight:900">-</button><b>${c.qty}</b><button onclick="changeQty(${i},1)" style="width:28px;height:28px;border:none;border-radius:8px;background:#F0FDF4;font-weight:900">+</button> <button onclick="removeItem(${i})" style="border:none;background:#FEE2E2;color:#991B1B;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></span></div>`).join('')+`<p style="text-align:right;margin-top:10px"><b>Delivery: Rs ${deliveryCharge}</b><br><b>Total: Rs ${cart.reduce((a,c)=>a+c.price*c.qty,0)+deliveryCharge}</b></p>`;
+    let subtotal=cart.reduce((a,c)=>a+(c.origPrice||c.price)*c.qty,0);
+    let totalAfterDisc=cart.reduce((a,c)=>a+c.price*c.qty,0);
+    let saved=subtotal-totalAfterDisc;
+    let discHtml=saved>0?`<p style="color:#DC2626;font-weight:800">🎉 Event Discount: - Rs ${saved} Bacha ${activeEvent?`(${esc(activeEvent.title)} - ${activeEvent.discount}% OFF)`:''}</p><p style="font-size:13px;color:#888">Subtotal: Rs ${subtotal}</p>`:'';
+    box.innerHTML=cart.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><span><b>${esc(c.name)}</b><br><span class="small">Rs ${c.price} x ${c.qty} ${c.origPrice && c.origPrice!==c.price?`<s>Rs ${c.origPrice}</s>`:''}</span></span><span style="display:flex;gap:6px;align-items:center"><button onclick="changeQty(${i},-1)" style="width:28px;height:28px;border:none;border-radius:8px;background:var(--bg);font-weight:900">-</button><b>${c.qty}</b><button onclick="changeQty(${i},1)" style="width:28px;height:28px;border:none;border-radius:8px;background:var(--bg);font-weight:900">+</button> <button onclick="removeItem(${i})" style="border:none;background:#FEE2E2;color:#991B1B;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></span></div>`).join('')+`${discHtml}<p style="text-align:right;margin-top:10px"><b>Delivery: Rs ${deliveryCharge}</b><br><b>Total: Rs ${totalAfterDisc+deliveryCharge}</b></p>`;
   }
   openModal('cartModal');
 }
@@ -200,7 +295,7 @@ async function placeOrder(){
   let orders={}; try{ orders=JSON.parse(localStorage.getItem('saeed_orders')||'{}'); }catch(e){ orders={}; }
   let id='ORD'+Date.now().toString().slice(-6);
   let total=cart.reduce((a,c)=>a+c.price*c.qty,0)+deliveryCharge;
-  orders[id]={id:id,customer:name,phone:phone,address:addr,mapLink:document.getElementById('custLoc').value.trim(),items:cart,total:total,status:'pending',createdAt:Date.now()};
+  orders[id]={id:id,customer:name,phone:phone,address:addr,mapLink:document.getElementById('custLoc').value.trim(),items:cart,total:total,status:'pending',createdAt:Date.now(),event: activeEvent?activeEvent.title:''};
   localStorage.setItem('saeed_orders',JSON.stringify(orders));
   if(window.fbDb && window.fbTools){
     try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","orders"), {orders:orders, updatedAt:Date.now()}, {merge:true}); }catch(e){}
@@ -209,7 +304,7 @@ async function placeOrder(){
   msg.style.color='#166534'; msg.innerText='✅ Order Place ho gaya! Order ID: '+id;
   setTimeout(()=>{ closeModal('cartModal'); msg.innerText=''; }, 1500);
 }
-loadAll();
+applyTheme(); loadAll();
 </script>
 </body>
 </html>
