@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saeed General Store - Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F0FDF4;color:#1a1a1a;padding-bottom:120px}
+.top{background:#052E16;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:20}
+.top h1{font-size:20px;font-weight:900}.top p{font-size:11px;color:#BBF7D0}
+.wrap{max-width:950px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;border:1px solid #DCFCE7;margin-bottom:12px}
+h2{font-size:18px;color:#052E16;margin-bottom:6px}.small{font-size:12px;color:#888}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #BBF7D0;border-radius:12px;margin:6px 0;font-size:14px;outline:none;background:#fff}
+.search-small{width:65%;padding:9px 12px;font-size:13px;border-radius:20px}
+.btn{width:100%;background:#166534;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn-grey{background:#f1f1f1;color:#333;border:1px solid #ddd;padding:11px;border-radius:12px;width:100%;font-weight:700;cursor:pointer;margin-top:6px}
+.btn-small{background:#166534;color:#fff;border:none;padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700}
+.btn-blue{background:#2563EB;color:#fff;border:none;padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700}
+.btn-danger{background:#DC2626;color:#fff;border:none;padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700}
+.btn-plus{background:#16A34A;color:#fff;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;font-weight:900}
+.btn-minus{background:#F59E0B;color:#fff;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;font-weight:900}
+.btn-on{background:#16A34A;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:800}
+.btn-off{background:#9CA3AF;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;white-space:nowrap}
+.tab{padding:9px 14px;border-radius:20px;border:1.5px solid #BBF7D0;background:#fff;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+.tab.active{background:#166534;color:#fff;border-color:#166534}
+.forgot{color:#2563EB;font-size:13px;cursor:pointer;text-align:right;display:block;margin-top:4px;font-weight:600}
+.forgot:hover{text-decoration:underline}
+.msg{font-size:13px;font-weight:700;margin:8px 0;min-height:18px;text-align:center}
+.msg.ok{color:#166534}.msg.err{color:#DC2626}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#F0FDF4;border:1px solid #DCFCE7;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:22px;color:#166534;display:block}
+.order-card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border:1px solid #DCFCE7;border-left:4px solid #16A34A}
+.prod-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:13px;gap:8px}
+.prod-row img{width:55px;height:55px;object-fit:cover;border-radius:10px;background:#F0FDF4;border:1px solid #eee}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:620px;border-radius:22px 22px 0 0;padding:18px 18px 30px;max-height:94vh;overflow:auto}
+.close{float:right;cursor:pointer;font-size:22px;font-weight:900;color:#166534}
+.variant-row{display:flex;gap:6px;flex-direction:column;border:1px solid #eee;padding:8px;border-radius:10px;margin-bottom:6px}
+.variant-row input{flex:1}
+.img-preview{width:100%;height:140px;object-fit:cover;border-radius:12px;background:#F0FDF4;border:1px dashed #BBF7D0;display:none;margin:6px 0}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800;background:#DCFCE7;color:#166534}
+.badge-pending{background:#FEF3C7;color:#92400E}.badge-accepted{background:#DBEAFE;color:#1E40AF}.badge-delivered{background:#DCFCE7;color:#166534}.badge-cancelled{background:#FEE2E2;color:#991B1B}
+.stock-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}
+.stock-qty{background:#F0FDF4;border:1px solid #DCFCE7;padding:4px 12px;border-radius:20px;font-weight:800;color:#166534;font-size:13px;white-space:nowrap}
+.stock-qty.low{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+.event-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px}
+</style>
+</head>
+<body>
+<div class="top"><h1>SAEED General Store</h1><p>STORE ADMIN</p></div>
+<div class="wrap" id="loginBox">
+<div class="card" style="max-width:480px;margin:20px auto">
+<h2>🔐 Staff Login</h2><p class="small">Apna Role, Email aur Password likho.</p>
+<select id="loginRole"><option value="store">1. Store Admin</option><option value="order">2. Order Admin</option><option value="rider">3. Rider</option></select>
+<input id="loginEmail" placeholder="Email" type="email">
+<input id="loginPass" placeholder="Password" type="password">
+<span class="forgot" onclick="openForgot()">Forgot password?</span>
+<div id="loginMsg" class="msg"></div>
+<button class="btn" onclick="doLogin()">🔐 Login</button>
+</div>
+</div>
+<div class="wrap" id="adminBox" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="welcomeText">Welcome Admin</b><button class="btn-small" style="background:#DC2626" onclick="doLogout()">Logout</button></div>
+<div class="tabs" id="tabsBar"></div>
+<div id="tabContent"></div>
+</div>
+<div class="modal" id="forgotModal"><div class="modal-box"><span class="close" onclick="closeModal('forgotModal')">✕</span><h2>Forgot Password?</h2><select id="forgotRole"><option value="store">Store Admin</option><option value="order">Order Admin</option><option value="rider">Rider</option></select><input id="forgotEmail" placeholder="Email likho"><input id="forgotNewPass" placeholder="Naya Password likho" type="password"><div id="forgotMsg" class="msg"></div><button class="btn" onclick="doForgot()">Reset Password</button></div></div>
+<div class="modal" id="prodModal"><div class="modal-box"><span class="close" onclick="closeModal('prodModal')">✕</span><h2 id="prodModalTitle">Add Product</h2>
+<label class="small">Product Name *</label><input id="pName" placeholder="Product Name">
+<label class="small">Price (Rs) *</label><input id="pPrice" placeholder="Price" type="number">
+<label class="small">Old Price (Rs)</label><input id="pOldPrice" placeholder="Old Price" type="number">
+<label class="small">Category</label><select id="pCat"></select>
+<label class="small">Description</label><textarea id="pDesc" placeholder="Description" rows="2"></textarea>
+<label class="small">Stock / Quantity</label><input id="pStock" placeholder="Stock" type="number" value="100">
+<label class="small">Emoji</label><input id="pEmoji" placeholder="Emoji">
+<label class="small">📸 Gallery se Photo</label>
+<input type="file" id="pImgFile" accept="image/*" onchange="previewProductImage(this)">
+<img id="pImgPreview" class="img-preview">
+<label class="small">Image Link</label>
+<input id="pImg" placeholder="https://... image link" oninput="previewUrlImage(this.value)">
+<img id="pUrlPreview" class="img-preview">
+<div style="display:flex;gap:8px"><button class="btn-grey" onclick="clearProductImage()">❌ Photo Hatayein</button></div>
+<hr style="margin:14px 0;border:none;border-top:1px solid #eee">
+<h3 style="font-size:15px">📦 Variants</h3>
+<div id="variantList"></div>
+<button class="btn-grey" onclick="addVariantRow()">+ Variant Add Karo</button>
+<button class="btn" onclick="saveProduct()">💾 Save Product</button>
+<div id="saveMsg" class="msg"></div>
+</div></div>
+<div class="modal" id="catModal"><div class="modal-box"><span class="close" onclick="closeModal('catModal')">✕</span><h2>Categories</h2><input id="newCatName" placeholder="Nayi Category"><button class="btn" onclick="addCategory()">+ Category Add Karo</button><div id="catList" style="margin-top:12px"></div></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyAACgPxUUouXdCekFyM0VgB6SJVt-aBq7U", authDomain: "saeed-store-786.firebaseapp.com", projectId: "saeed-store-786", storageBucket: "saeed-store-786.firebasestorage.app", messagingSenderId: "937777613688", appId: "1:937777613688:web:deffb07b587f299e56168d" };
+try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,setDoc,getDoc}; if(window.onFirebaseReady) window.onFirebaseReady(); }catch(e){}
+</script>
+<script>
+function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+let DEFAULTS={
+store:{email:"saeedstore786@gmail.com", hash:"db73a834e0393caca70c27301fa8c822094285d798879fd4eef202dc6f3fdaeb"},
+order:{email:"order@saeedstore.com", hash:"445dd35d78cc4b732ae8e7b5359895c27af485d2308240b27fd9bbf03fb410a5"},
+rider:{email:"rider@saeedstore.com", hash:"22d939b975b8072967acd0cd3e16843c73bd612a150927dfdfde8265e6622682"}
+};
+function getUsers(){ try{let u=JSON.parse(localStorage.getItem('saeed_users')||'null'); if(u && u.store) return u; }catch(e){} localStorage.setItem('saeed_users', JSON.stringify(DEFAULTS)); return JSON.parse(JSON.stringify(DEFAULTS)); }
+function saveUsers(u){ localStorage.setItem('saeed_users', JSON.stringify(u)); }
+let currentRole=null, currentUser=null, activeTab='dashboard', editProdIndex=-1, tempProductImg='', tempEventImg='';
+let products=JSON.parse(localStorage.getItem('saeed_products')||'null')||[];
+let categories=JSON.parse(localStorage.getItem('saeed_cats')||'null')||["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"];
+let deliveryCharge=parseInt(localStorage.getItem('saeed_delivery')||'100')||100;
+let orderFilter='all', orderSearch='', prodSearch='', prodCatFilter='all';
+let localUpdatedAt = parseInt(localStorage.getItem('saeed_products_time')||'0')||0;
+products = products.map(p=>{ if(p.stock===undefined || p.stock===null){ p.stock=100; } if(p.oldPrice===undefined) p.oldPrice=''; return p; });
+if(!products.length){ products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]},{name:"Atta 10kg",price:1250,oldPrice:'',cat:"Atta & Cheni",emoji:"🌾",img:"",desc:"White Chakki Atta.",stock:100,variants:[{label:"5kg",price:650,img:"",stock:50},{label:"10kg",price:1250,img:"",stock:100}]}]; localUpdatedAt=Date.now(); localStorage.setItem('saeed_products_time', String(localUpdatedAt)); }
+function saveProductsLocal(){ localUpdatedAt = Date.now(); localStorage.setItem('saeed_products', JSON.stringify(products)); localStorage.setItem('saeed_products_time', String(localUpdatedAt)); localStorage.setItem('saeed_cats', JSON.stringify(categories)); localStorage.setItem('saeed_delivery', String(deliveryCharge)); }
+function compressImage(file, cb){
+  let r=new FileReader();
+  r.onload=function(e){
+    let img=new Image();
+    img.onload=function(){
+      let maxW=800; let scale=Math.min(1, maxW/img.width);
+      let w=img.width*scale, h=img.height*scale;
+      let c=document.createElement('canvas'); c.width=w; c.height=h;
+      let ctx=c.getContext('2d'); ctx.drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.7));
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+function openModal(id){let el=document.getElementById(id);el.style.display='flex';el.classList.add('open');}
+function closeModal(id){let el=document.getElementById(id);el.style.display='none';el.classList.remove('open');}
+function openForgot(){ document.getElementById('forgotMsg').innerText=''; openModal('forgotModal'); }
+async function doLogin(){
+let role=document.getElementById('loginRole').value;
+let email=document.getElementById('loginEmail').value.trim().toLowerCase();
+let pass=document.getElementById('loginPass').value;
+let msg=document.getElementById('loginMsg');
+if(!email || !pass){ msg.className='msg err'; msg.innerText='Wrong Password'; return; }
+let users=getUsers(); let u=users[role]; let h=await sha256(pass);
+if(u && u.email.toLowerCase()===email && u.hash===h){
+  currentRole=role; currentUser=email; sessionStorage.setItem('saeed_session', JSON.stringify({role:role,email:email}));
+  msg.className='msg ok'; msg.innerText = role==='store' ? 'Welcome Admin' : role==='order' ? 'Welcome Order Admin' : 'Welcome Rider';
+  setTimeout(showAdmin, 600);
+}else{ msg.className='msg err'; msg.innerText='Wrong Password'; }
+}
+async function doForgot(){
+let role=document.getElementById('forgotRole').value; let email=document.getElementById('forgotEmail').value.trim().toLowerCase(); let np=document.getElementById('forgotNewPass').value; let msg=document.getElementById('forgotMsg');
+if(!email || !np || np.length<6){ msg.className='msg err'; msg.innerText='Wrong Password'; return; }
+let users=getUsers();
+if(users[role] && users[role].email.toLowerCase()===email){ users[role].hash=await sha256(np); saveUsers(users); msg.className='msg ok'; msg.innerText='Password Reset ho gaya. Ab Login karo.'; setTimeout(()=>closeModal('forgotModal'), 800); }
+else{ msg.className='msg err'; msg.innerText='Wrong Password'; }
+}
+function doLogout(){ sessionStorage.removeItem('saeed_session'); currentRole=null; location.reload(); }
+function allowedTabs(){
+  if(currentRole==='store') return ['dashboard','products','orders','riders','events','settings'];
+  if(currentRole==='order') return ['orders','riders'];
+  if(currentRole==='rider') return ['riders'];
+  return [];
+}
+function tabLabel(t){ return {dashboard:'📊 Dashboard',products:'📦 Products',orders:'🧾 Orders',riders:'🛵 Riders',events:'🎉 Events',settings:'⚙️ Settings'}[t]||t; }
+function showAdmin(){
+  document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block';
+  document.getElementById('welcomeText').innerText = currentRole==='store' ? 'Welcome Admin' : currentRole==='order' ? 'Welcome Order Admin' : 'Welcome Rider';
+  let tabs=allowedTabs(); activeTab=tabs[0];
+  document.getElementById('tabsBar').innerHTML=tabs.map(t=>`<button class="tab ${t===activeTab?'active':''}" onclick="setTab('${t}')">${tabLabel(t)}</button>`).join('');
+  renderTab(); loadFromFirebase();
+}
+function setTab(t){ if(!allowedTabs().includes(t)) return; activeTab=t; let tabs=allowedTabs(); document.getElementById('tabsBar').innerHTML=tabs.map(x=>`<button class="tab ${x===activeTab?'active':''}" onclick="setTab('${x}')">${tabLabel(x)}</button>`).join(''); renderTab(); }
+function getOrders(){ try{return JSON.parse(localStorage.getItem('saeed_orders')||'{}')}catch(e){return {}} }
+function saveOrders(o){ localStorage.setItem('saeed_orders', JSON.stringify(o)); syncToFirebase(); }
+async function syncToFirebase(){
+  if(!window.fbDb || !window.fbTools) return;
+  try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","main"), {products:products, categories:categories, deliveryCharge:deliveryCharge, updatedAt:localUpdatedAt}, {merge:true}); await setDoc(doc(window.fbDb,"saeed_data","orders"), {orders:getOrders(), updatedAt:Date.now()}, {merge:true}); await setDoc(doc(window.fbDb,"saeed_data","events"), {events:JSON.parse(localStorage.getItem('saeed_events')||'[]'), updatedAt:Date.now()}, {merge:true}); }catch(e){ console.log('Firebase save fail', e); }
+}
+async function loadFromFirebase(){
+  if(!window.fbDb || !window.fbTools) return;
+  try{
+    const {doc,getDoc}=window.fbTools;
+    let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
+    if(s.exists()){
+      let d=s.data(); let fbTime = d.updatedAt||0;
+      if(fbTime > localUpdatedAt){
+        if(d.products) products=d.products;
+        if(d.categories) categories=d.categories;
+        if(d.deliveryCharge) deliveryCharge=d.deliveryCharge;
+        products = products.map(p=>{ if(p.stock===undefined || p.stock===null){ p.stock=100; } if(p.oldPrice===undefined) p.oldPrice=''; return p; });
+        localUpdatedAt = fbTime; saveProductsLocal();
+      } else { syncToFirebase(); }
+    } else { syncToFirebase(); }
+    let s2=await getDoc(doc(window.fbDb,"saeed_data","orders"));
+    if(s2.exists() && s2.data().orders) localStorage.setItem('saeed_orders', JSON.stringify(s2.data().orders));
+    let s3=await getDoc(doc(window.fbDb,"saeed_data","events"));
+    if(s3.exists() && s3.data().events) localStorage.setItem('saeed_events', JSON.stringify(s3.data().events));
+    renderTab();
+  }catch(e){}
+}
+window.onFirebaseReady=function(){ loadFromFirebase(); };
+function badgeFor(st){ return `<span class="badge badge-${st}">${esc(st)}</span>`; }
+function changeStock(i,delta){ products[i].stock = Math.max(0, (products[i].stock||0)+delta); saveProductsLocal(); syncToFirebase(); renderTab(); }
+function duplicateProduct(i){ let c=JSON.parse(JSON.stringify(products[i])); c.name=c.name+' (Copy)'; products.push(c); saveProductsLocal(); syncToFirebase(); renderTab(); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function levenshtein(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
+function smartMatch(name,query){
+  if(!query) return true;
+  let q=query.toLowerCase().trim();
+  let n=String(name||'').toLowerCase();
+  if(n.includes(q)) return true;
+  let words=n.split(/[^a-z0-9]+/).filter(Boolean);
+  let qWords=q.split(/[^a-z0-9]+/).filter(Boolean);
+  for(let qw of qWords){
+    let ok=false;
+    for(let w of words){
+      if(w.includes(qw)) ok=true;
+      if(levenshtein(w,qw)<=2) ok=true;
+      if(qw.length>=3 && w.startsWith(qw.slice(0,3))) ok=true;
+    }
+    if(!ok) return false;
+  }
+  if(norm(n).includes(norm(q))) return true;
+  return true;
+}
+function getFilteredProducts(){ return products.map((p,i)=>({p,i})).filter(x=> smartMatch(x.p.name,prodSearch) && (prodCatFilter==='all' || x.p.cat===prodCatFilter) ); }
+function renderProdList(){
+  let filtered=getFilteredProducts();
+  let listEl=document.getElementById('prodList');
+  let countEl=document.getElementById('prodCount');
+  if(!listEl) return;
+  if(countEl) countEl.innerText='Total: '+filtered.length+' Products';
+  listEl.innerHTML=filtered.map(({p,i})=>`<div class="prod-row"><span style="display:flex;align-items:center;gap:10px">${p.img?`<img src="${esc(p.img)}">`:`<span style="font-size:28px">${p.emoji||'📦'}</span>`}<span><b>${esc(p.name)}</b><br><span class="small">${esc(p.cat)} • Rs ${p.price} ${p.oldPrice?`<s>Rs ${p.oldPrice}</s>`:''} • Stock: ${p.stock??100} ${p.variants&&p.variants.length?`• ${p.variants.length} Variants`:''}</span><br><span class="small">${esc(p.desc||'')}</span></span></span><span style="white-space:nowrap"><button class="btn-small" onclick="openEditProduct(${i})">Edit</button> <button class="btn-small" style="background:#0EA5E9" onclick="duplicateProduct(${i})">Copy</button> <button class="btn-danger" onclick="deleteProduct(${i})">Delete</button></span></div>`).join('')||'<p>No Products</p>';
+}
+function onProdSearch(v){ prodSearch=v; renderProdList(); }
+function onProdCat(v){ prodCatFilter=v; renderProdList(); }
+function getFilteredOrders(orderList){ return orderList.filter(o=> (orderFilter==='all'||o.status===orderFilter) && (!orderSearch || (o.customer||'').toLowerCase().includes(orderSearch.toLowerCase()) || (o.phone||'').includes(orderSearch) || (o.id||'').toLowerCase().includes(orderSearch.toLowerCase())) ); }
+function renderOrderList(){
+  let orders=getOrders(); let orderList=Object.values(orders).sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  let filtered=getFilteredOrders(orderList);
+  let listEl=document.getElementById('orderList');
+  let countEl=document.getElementById('orderCount');
+  if(!listEl) return;
+  if(countEl) countEl.innerText='Orders ('+filtered.length+' / '+orderList.length+')';
+  listEl.innerHTML=filtered.map(o=>`<div class="order-card"><b>${esc(o.id)}</b> • ${badgeFor(o.status||'pending')}<br><b>${esc(o.customer)}</b> - ${esc(o.phone)}<br>${esc(o.address)}<br><span class="small">Items: ${ (o.items||[]).map(i=>esc(i.name)+' x '+i.qty).join(', ')}</span><br><b>Total Rs ${o.total}</b> <span class="small">${o.createdAt?new Date(o.createdAt).toLocaleString():''}</span><br><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn-small" onclick="changeStatus('${o.id}','accepted')">Accept</button><button class="btn-small" style="background:#0EA5E9" onclick="changeStatus('${o.id}','delivered')">Delivered</button><button class="btn-danger" onclick="changeStatus('${o.id}','cancelled')">Cancel</button><a href="https://wa.me/92${String(o.phone||'').replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent('Assalam-o-Alaikum '+o.customer+', apka Order '+o.id+' '+o.status+' hai. Saeed Store')}" target="_blank"><button class="btn-blue">WhatsApp</button></a>${o.mapLink?`<a href="${esc(o.mapLink)}" target="_blank" style="font-size:12px;font-weight:700;color:#2563EB;padding:8px">📍 Location</a>`:''}</div></div>`).join('')||'<p>No Orders</p>';
+}
+function onOrderSearch(v){ orderSearch=v; renderOrderList(); }
+function onOrderFilter(f){ orderFilter=f; document.querySelectorAll('.order-filter-btn').forEach(b=>b.classList.remove('active')); event.target.classList.add('active'); renderOrderList(); }
+function renderTab(){
+  let el=document.getElementById('tabContent');
+  let orders=getOrders(); let orderList=Object.values(orders).sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  if(activeTab==='dashboard'){
+    let totalRev=orderList.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+(o.total||0),0);
+    let totalStockVal=products.reduce((a,p)=>a+((p.price||0)*(p.stock||0)),0);
+    let today=orderList.filter(o=>{ let d=new Date(o.createdAt||0); let n=new Date(); return d.getDate()===n.getDate() && d.getMonth()===n.getMonth() && d.getFullYear()===n.getFullYear(); });
+    let todayRev=today.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+(o.total||0),0);
+    el.innerHTML=`<div class="grid"><div class="stat"><b>${products.length}</b><span>Products</span></div><div class="stat"><b>${orderList.length}</b><span>Total Orders</span></div><div class="stat"><b>Rs ${totalRev}</b><span>Revenue</span></div><div class="stat"><b>${orderList.filter(o=>o.status==='pending').length}</b><span>Pending</span></div><div class="stat"><b>Rs ${todayRev}</b><span>Today Revenue</span></div><div class="stat"><b>Rs ${totalStockVal}</b><span>Stock Value</span></div></div><div class="card"><h2>Recent Orders</h2>${orderList.slice(0,5).map(o=>`<p style="font-size:13px;padding:6px 0;border-bottom:1px solid #eee"><b>${esc(o.id)}</b> - ${esc(o.customer)} - Rs ${o.total} - ${badgeFor(o.status||'pending')}</p>`).join('')||'<p>No Orders</p>'}</div><div class="card"><h2>📦 All Products - Stock</h2><div style="margin-top:8px">${products.map((p,i)=>`<div class="stock-row"><span><b>${esc(p.name)}</b> <span class="small">• Rs ${p.price} ${p.oldPrice?`<s>Rs ${p.oldPrice}</s>`:''}</span></span><span style="display:flex;align-items:center;gap:6px"><button class="btn-minus" onclick="changeStock(${i},-1)">−</button><span class="stock-qty ${(p.stock||0)<10?'low':''}">Qty: ${p.stock??100}</span><button class="btn-plus" onclick="changeStock(${i},1)">+</button></span></div>`).join('')||'<p>No Products</p>'}</div></div>`;
+  }
+  if(activeTab==='products'){
+    el.innerHTML=`<div class="card"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="openAddProduct()">+ Add Product</button><button class="btn-grey" style="flex:1" onclick="openCatModal()">📂 Categories</button></div><div style="display:flex;gap:8px;align-items:center"><input id="prodSearchInput" class="search-small" placeholder="🔍 Product Search" value="${esc(prodSearch)}" oninput="onProdSearch(this.value)"><button class="btn-grey" style="width:80px;margin:0" onclick="document.getElementById('prodSearchInput').value='';onProdSearch('')">✕ Clear</button></div><select onchange="onProdCat(this.value)"><option value="all">All Categories</option>${categories.map(c=>`<option ${c===prodCatFilter?'selected':''}>${esc(c)}</option>`).join('')}</select><p class="small" id="prodCount"></p><div id="prodList" style="margin-top:10px"></div></div>`;
+    renderProdList();
+    setTimeout(()=>{ let inp=document.getElementById('prodSearchInput'); if(inp) inp.focus(); }, 0);
+  }
+  if(activeTab==='orders'){
+    el.innerHTML=`<div class="card"><h2 id="orderCount">Orders</h2><input id="orderSearchInput" class="search-small" placeholder="🔍 Search - Naam / Phone / Order ID" value="${esc(orderSearch)}" oninput="onOrderSearch(this.value)"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${['all','pending','accepted','delivered','cancelled'].map(f=>`<button class="tab order-filter-btn ${orderFilter===f?'active':''}" onclick="onOrderFilter('${f}')">${f==='all'?'Sab':f}</button>`).join('')}</div><div id="orderList"></div></div>`;
+    renderOrderList();
+  }
+  if(activeTab==='riders'){
+    let riders=JSON.parse(localStorage.getItem('saeed_riders')||'[]');
+    if(currentRole==='rider'){
+      el.innerHTML=`<div class="card"><h2>🛵 My Deliveries</h2>${orderList.filter(o=>o.status==='accepted').map(o=>`<div class="order-card"><b>${esc(o.id)}</b> - ${esc(o.customer)}<br>📞 ${esc(o.phone)}<br>📍 ${esc(o.address)}<br>Rs ${o.total}<br><div style="margin-top:8px;display:flex;gap:6px"><button class="btn-small" style="background:#0EA5E9" onclick="changeStatus('${o.id}','delivered')">✅ Mark Delivered</button>${o.mapLink?`<a href="${esc(o.mapLink)}" target="_blank"><button class="btn-blue">📍 Location</button></a>`:''}<a href="tel:${esc(o.phone)}"><button class="btn-grey" style="width:auto;padding:8px 12px">📞 Call</button></a></div></div>`).join('')||'<p>Abhi koi Delivery nahi hai.</p>'}</div>`;
+    } else {
+      el.innerHTML=`<div class="card"><h2>🛵 Riders</h2><input id="riderName" placeholder="Rider Name"><input id="riderPhone" placeholder="Rider Phone"><input id="riderBike" placeholder="Bike No."><button class="btn" onclick="addRider()">Add Rider</button><div style="margin-top:10px">${riders.map((r,i)=>`<div class="prod-row"><span><b>${esc(r.name)}</b><br><span class="small">${esc(r.phone)} ${r.bike?`• ${esc(r.bike)}`:''}</span></span><button class="btn-danger" onclick="deleteRider(${i})">Delete</button></div>`).join('')||'<p>No Riders</p>'}</div></div><div class="card"><h2>Orders for Riders (Accepted)</h2>${orderList.filter(o=>o.status==='accepted').map(o=>`<div class="order-card"><b>${esc(o.id)}</b> - ${esc(o.customer)} - ${esc(o.address)} - Rs ${o.total}</div>`).join('')||'<p>No Accepted Orders</p>'}</div>`;
+    }
+  }
+  if(activeTab==='events'){
+    let evs=JSON.parse(localStorage.getItem('saeed_events')||'[]');
+    el.innerHTML=`<div class="card"><h2>🎉 Events</h2><input id="evTitle" placeholder="Event Title"><input id="evDesc" placeholder="Event Description"><input id="evDate" placeholder="Date"><input id="evImg" placeholder="Event Image Link" oninput="previewEventUrl(this.value)"><input type="file" id="evImgFile" accept="image/*" onchange="previewEventFile(this)"><img id="evImgPreview" class="img-preview"><input id="evOffer" placeholder="Offer"><div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span class="small">Event Add hote hi:</span><select id="evActive" style="width:120px;margin:0"><option value="true">ON</option><option value="false">OFF</option></select></div><button class="btn" onclick="addEvent()">Add Event</button><div id="evMsg" class="msg"></div><div style="margin-top:14px">${evs.map((e,i)=>`<div class="event-row"><span style="display:flex;gap:10px;align-items:center">${e.img?`<img src="${esc(e.img)}" style="width:55px;height:55px;object-fit:cover;border-radius:10px">`:''}<span><b>${esc(e.title)}</b><br><span class="small">${esc(e.date||'')} ${e.offer?`• ${esc(e.offer)}`:''}</span></span></span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap"><button class="${e.active?'btn-on':'btn-off'}" onclick="toggleEvent(${i})">${e.active?'● ON':'○ OFF'}</button><button class="btn-danger" onclick="deleteEvent(${i})">Delete</button></span></div>`).join('')||'<p>No Events</p>'}</div></div>`;
+  }
+  if(activeTab==='settings'){
+    el.innerHTML=`<div class="card"><h2>⚙️ Settings</h2><p class="small">Delivery Charges</p><input id="setDelivery" type="number" value="${deliveryCharge}"><button class="btn" onclick="saveDelivery()">Save Delivery Charge</button><button class="btn-grey" onclick="openCatModal()">📂 Categories</button></div><div class="card"><h2>🔐 Password Change</h2><select id="chgRole"><option value="store">Store Admin</option><option value="order">Order Admin</option><option value="rider">Rider</option></select><input id="chgEmail" placeholder="Email"><input id="chgNewPass" placeholder="Naya Password" type="password"><button class="btn" onclick="changePassword()">Change Password</button><div id="chgMsg" class="msg"></div></div><div class="card"><h2>💾 Backup</h2><button class="btn-grey" onclick="exportBackup()">Backup Download Karo</button><input type="file" id="backupFile" accept=".json" onchange="importBackup(this)"><p class="small">Backup file se purana data wapas la sakte ho.</p></div>`;
+  }
+}
+function changeStatus(id, st){ let o=getOrders(); if(o[id]){ o[id].status=st; if(st==='cancelled') o[id].cancelledBy=currentRole; saveOrders(o); } renderTab(); }
+function previewProductImage(input){ let f=input.files&&input.files[0]; if(!f) return; compressImage(f, function(small){ tempProductImg=small; let pv=document.getElementById('pImgPreview'); pv.src=small; pv.style.display='block'; document.getElementById('pUrlPreview').style.display='none'; document.getElementById('pImg').value=''; }); }
+function previewUrlImage(url){ let pv=document.getElementById('pUrlPreview'); if(!url || !url.startsWith('http')){ pv.style.display='none'; return; } pv.src=url; pv.style.display='block'; document.getElementById('pImgPreview').style.display='none'; pv.onerror=function(){ pv.style.display='none'; }; tempProductImg=''; }
+function clearProductImage(){ tempProductImg=''; document.getElementById('pImg').value=''; document.getElementById('pImgFile').value=''; let pv=document.getElementById('pImgPreview'); pv.src=''; pv.style.display='none'; let pv2=document.getElementById('pUrlPreview'); pv2.src=''; pv2.style.display='none'; }
+function previewEventFile(input){ let f=input.files&&input.files[0]; if(!f) return; compressImage(f, function(small){ tempEventImg=small; let pv=document.getElementById('evImgPreview'); pv.src=small; pv.style.display='block'; document.getElementById('evImg').value=''; }); }
+function previewEventUrl(url){ let pv=document.getElementById('evImgPreview'); if(!url || !url.startsWith('http')){ pv.style.display='none'; return; } pv.src=url; pv.style.display='block'; tempEventImg=''; }
+function addVariantRow(label,price,img,stock){ let d=document.createElement('div'); d.className='variant-row'; d.innerHTML=`<div style="display:flex;gap:6px"><input class="vLabel" placeholder="Label" value="${esc(label||'')}"><input class="vPrice" placeholder="Price" type="number" value="${price||''}"><input class="vStock" placeholder="Stock" type="number" value="${stock??50}"><button class="btn-danger" style="width:44px" onclick="this.parentElement.parentElement.remove()">✕</button></div><div style="display:flex;gap:6px;margin-top:2px"><input class="vImg" placeholder="Variant Photo Link" value="${esc(img||'')}" oninput="previewVariantUrl(this)"></div><div style="display:flex;gap:6px;margin-top:2px"><input type="file" class="vImgFile" accept="image/*" onchange="previewVariantImage(this)"></div><img class="vImgPreview" style="width:70px;height:70px;object-fit:cover;border-radius:8px;display:${img?'block':'none'};margin-top:4px" src="${esc(img||'')}">`; document.getElementById('variantList').appendChild(d); }
+function previewVariantImage(input){ let f=input.files&&input.files[0]; if(!f) return; compressImage(f, function(small){ let row=input.closest('.variant-row'); let pv=row.querySelector('.vImgPreview'); pv.src=small; pv.style.display='block'; row.querySelector('.vImg').value=small; }); }
+function previewVariantUrl(input){ let row=input.closest('.variant-row'); let pv=row.querySelector('.vImgPreview'); if(input.value && input.value.startsWith('http')){ pv.src=input.value; pv.style.display='block'; } else { pv.style.display='none'; } }
+function openAddProduct(){ editProdIndex=-1; tempProductImg=''; document.getElementById('prodModalTitle').innerText='Add Product'; document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOldPrice').value=''; document.getElementById('pDesc').value=''; document.getElementById('pImg').value=''; document.getElementById('pEmoji').value=''; document.getElementById('pStock').value='100'; document.getElementById('pImgFile').value=''; document.getElementById('pImgPreview').style.display='none'; document.getElementById('pUrlPreview').style.display='none'; document.getElementById('variantList').innerHTML=''; document.getElementById('saveMsg').innerText=''; let c=document.getElementById('pCat'); c.innerHTML=categories.map(x=>`<option>${esc(x)}</option>`).join(''); openModal('prodModal'); }
+function openEditProduct(i){ editProdIndex=i; let p=products[i]; tempProductImg=p.img||''; document.getElementById('prodModalTitle').innerText='Edit Product'; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pOldPrice').value=p.oldPrice||''; document.getElementById('pDesc').value=p.desc||''; document.getElementById('pImg').value=(p.img&&p.img.startsWith('http'))?p.img:''; document.getElementById('pEmoji').value=p.emoji||''; document.getElementById('pStock').value=p.stock??100; document.getElementById('pImgFile').value=''; let pv=document.getElementById('pImgPreview'); if(p.img && !p.img.startsWith('http')){pv.src=p.img; pv.style.display='block';} else pv.style.display='none'; let pv2=document.getElementById('pUrlPreview'); if(p.img && p.img.startsWith('http')){pv2.src=p.img; pv2.style.display='block';} else pv2.style.display='none'; let c=document.getElementById('pCat'); c.innerHTML=categories.map(x=>`<option ${x===p.cat?'selected':''}>${esc(x)}</option>`).join(''); document.getElementById('variantList').innerHTML=''; (p.variants||[]).forEach(v=>addVariantRow(v.label,v.price,v.img,v.stock)); openModal('prodModal'); }
+function saveProduct(){ let name=document.getElementById('pName').value.trim(); let price=parseInt(document.getElementById('pPrice').value)||0; let stockVal=document.getElementById('pStock').value; let stock=stockVal==='' ? 100 : parseInt(stockVal); if(!name||!price){ document.getElementById('saveMsg').className='msg err'; document.getElementById('saveMsg').innerText='Name aur Price likho'; return; } let imgUrl=document.getElementById('pImg').value.trim(); let finalImg=imgUrl||tempProductImg||''; let variants=[]; document.querySelectorAll('#variantList .variant-row').forEach(r=>{ let l=r.querySelector('.vLabel').value.trim(); let pr=parseInt(r.querySelector('.vPrice').value)||0; let im=r.querySelector('.vImg')?.value.trim()||''; let st=parseInt(r.querySelector('.vStock')?.value)||0; if(l&&pr) variants.push({label:l,price:pr,img:im,stock:st}); }); let p={name:name,price:price,oldPrice:document.getElementById('pOldPrice').value||'',cat:document.getElementById('pCat').value,desc:document.getElementById('pDesc').value,img:finalImg,emoji:document.getElementById('pEmoji').value||'📦',stock:stock,variants:variants}; if(editProdIndex>=0) products[editProdIndex]=p; else products.push(p); saveProductsLocal(); syncToFirebase(); document.getElementById('saveMsg').className='msg ok'; document.getElementById('saveMsg').innerText='Product Save ho gaya! Stock: '+stock; setTimeout(()=>{ closeModal('prodModal'); renderTab(); }, 600); }
+function deleteProduct(i){ if(!confirm('Delete karna hai?')) return; products.splice(i,1); saveProductsLocal(); syncToFirebase(); renderTab(); }
+function openCatModal(){ document.getElementById('catList').innerHTML=categories.map((c,i)=>`<div class="prod-row"><span><b>${esc(c)}</b></span><button class="btn-danger" onclick="deleteCategory(${i})">Delete</button></div>`).join(''); openModal('catModal'); }
+function addCategory(){ let n=document.getElementById('newCatName').value.trim(); if(!n) return; if(!categories.includes(n)) categories.push(n); saveProductsLocal(); document.getElementById('newCatName').value=''; syncToFirebase(); openCatModal(); renderTab(); }
+function deleteCategory(i){ if(!confirm('Category delete karni hai?')) return; categories.splice(i,1); saveProductsLocal(); syncToFirebase(); openCatModal(); renderTab(); }
+function addRider(){ let n=document.getElementById('riderName').value.trim(); let ph=document.getElementById('riderPhone').value.trim(); let bike=document.getElementById('riderBike')?.value.trim()||''; if(!n) return; let r=JSON.parse(localStorage.getItem('saeed_riders')||'[]'); r.push({name:n,phone:ph,bike:bike}); localStorage.setItem('saeed_riders',JSON.stringify(r)); renderTab(); }
+function deleteRider(i){ let r=JSON.parse(localStorage.getItem('saeed_riders')||'[]'); r.splice(i,1); localStorage.setItem('saeed_riders',JSON.stringify(r)); renderTab(); }
+function addEvent(){ let t=document.getElementById('evTitle').value.trim(); if(!t){ document.getElementById('evMsg').className='msg err'; document.getElementById('evMsg').innerText='Title likho'; return; } let evs=JSON.parse(localStorage.getItem('saeed_events')||'[]'); let imgUrl=document.getElementById('evImg').value.trim(); let finalImg=imgUrl||tempEventImg||''; let isActive=document.getElementById('evActive').value==='true'; evs.push({title:t,desc:document.getElementById('evDesc').value,date:document.getElementById('evDate').value,img:finalImg,offer:document.getElementById('evOffer').value,active:isActive}); localStorage.setItem('saeed_events',JSON.stringify(evs)); tempEventImg=''; document.getElementById('evMsg').className='msg ok'; document.getElementById('evMsg').innerText='Event Save ho gaya'; syncToFirebase(); setTimeout(()=>{ renderTab(); }, 400); }
+function toggleEvent(i){ let evs=JSON.parse(localStorage.getItem('saeed_events')||'[]'); evs[i].active=!evs[i].active; localStorage.setItem('saeed_events',JSON.stringify(evs)); syncToFirebase(); renderTab(); }
+function deleteEvent(i){ if(!confirm('Delete karna hai?')) return; let evs=JSON.parse(localStorage.getItem('saeed_events')||'[]'); evs.splice(i,1); localStorage.setItem('saeed_events',JSON.stringify(evs)); syncToFirebase(); renderTab(); }
+function saveDelivery(){ deliveryCharge=parseInt(document.getElementById('setDelivery').value)||100; saveProductsLocal(); syncToFirebase(); alert('Saved'); }
+async function changePassword(){ if(currentRole!=='store'){ document.getElementById('chgMsg').innerText='Wrong Password'; return; } let role=document.getElementById('chgRole').value; let email=document.getElementById('chgEmail').value.trim().toLowerCase(); let np=document.getElementById('chgNewPass').value; let users=getUsers(); if(users[role] && users[role].email.toLowerCase()===email && np.length>=6){ users[role].hash=await sha256(np); saveUsers(users); document.getElementById('chgMsg').className='msg ok'; document.getElementById('chgMsg').innerText='Password Change ho gaya'; } else { document.getElementById('chgMsg').className='msg err'; document.getElementById('chgMsg').innerText='Wrong Password'; } }
+function exportBackup(){ let data={products:products,categories:categories,deliveryCharge:deliveryCharge,orders:getOrders(),riders:JSON.parse(localStorage.getItem('saeed_riders')||'[]'),events:JSON.parse(localStorage.getItem('saeed_events')||'[]'),exportedAt:Date.now()}; let blob=new Blob([JSON.stringify(data)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='saeed-store-backup.json'; a.click(); }
+function importBackup(input){ let f=input.files&&input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let d=JSON.parse(e.target.result); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; if(d.orders) localStorage.setItem('saeed_orders',JSON.stringify(d.orders)); if(d.riders) localStorage.setItem('saeed_riders',JSON.stringify(d.riders)); if(d.events) localStorage.setItem('saeed_events',JSON.stringify(d.events)); saveProductsLocal(); syncToFirebase(); renderTab(); alert('Backup Restore ho gaya'); }catch(err){ alert('Backup file sahi nahi hai'); } }; r.readAsText(f); }
+(function(){ try{ let s=JSON.parse(sessionStorage.getItem('saeed_session')||'null'); if(s && s.role){ currentRole=s.role; currentUser=s.email; showAdmin(); } }catch(e){} })();
+</script>
+</body>
+</html>

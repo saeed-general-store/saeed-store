@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saeed General Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F0FDF4;padding-bottom:170px}
+.top{background:#052E16;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:20}
+.top h1{font-size:20px;font-weight:900}.top p{font-size:11px;color:#BBF7D0}
+.wrap{max-width:950px;margin:0 auto;padding:12px}
+.search{width:100%;padding:12px;border:1.5px solid #BBF7D0;border-radius:20px;outline:none;font-size:14px;margin:10px 0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0;white-space:nowrap}
+.cat{padding:8px 14px;border-radius:20px;border:1.5px solid #BBF7D0;background:#fff;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+.cat.active{background:#166534;color:#fff}
+.event-banner{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #FDE68A;margin:12px 0}
+.event-banner img{width:100%;height:170px;object-fit:cover;display:block}
+.event-body{padding:12px}
+.event-body b{font-size:16px;color:#052E16}
+.event-body p{font-size:13px;color:#666;margin:4px 0}
+.event-offer{display:inline-block;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:16px;padding:10px;border:1px solid #DCFCE7;position:relative}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#F0FDF4}
+.card .emoji{font-size:50px;text-align:center;padding:30px 0;background:#F0FDF4;border-radius:12px}
+.card b{font-size:14px;display:block;margin-top:6px}
+.card .price{color:#166534;font-weight:900;font-size:15px}
+.card .old{text-decoration:line-through;color:#999;font-size:12px;font-weight:400;margin-left:5px}
+.card .small{font-size:11px;color:#888}
+.card .stock{font-size:11px;font-weight:700;color:#166534}
+.card .stock.out{color:#DC2626}
+.btn{width:100%;background:#166534;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:6px}
+.variant{width:100%;padding:8px;border:1.5px solid #BBF7D0;border-radius:10px;margin-top:6px;font-size:13px}
+.cart-bar{position:fixed;bottom:48px;left:0;right:0;background:#052E16;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:40;box-shadow:0 -4px 15px rgba(0,0,0,0.2)}
+.cart-bar button{background:#16A34A;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px 18px 60px;max-height:92vh;overflow:auto}
+.close{float:right;cursor:pointer;font-size:22px;font-weight:900;color:#166534}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #BBF7D0;border-radius:12px;margin:6px 0;font-size:14px;outline:none}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:30px;height:30px;border:none;border-radius:8px;background:#F0FDF4;font-weight:900;cursor:pointer;font-size:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>SAEED General Store</h1><p>Fresh • Sasta • Fast Delivery</p></div>
+<div class="wrap">
+<input class="search" id="searchInput" placeholder="🔍 Search - Jese: Daal, Cable, Atta..." oninput="onSearch(this.value)">
+<div class="cats" id="catsBar"></div>
+<div id="eventsBox"></div>
+<div id="prodGrid" class="grid"></div>
+<div id="emptyMsg" style="text-align:center;padding:20px;color:#888;display:none">No Products Found</div>
+</div>
+<div class="cart-bar"><span id="cartText">🛒 Cart: 0 Items • Rs 0</span><button onclick="openCart()">Cart Dekho</button></div>
+<div class="modal" id="cartModal"><div class="modal-box"><span class="close" onclick="closeModal('cartModal')">✕</span><h2>🛒 Cart</h2><div id="cartItems"></div><input id="custName" placeholder="Apna Naam"><input id="custPhone" placeholder="Phone - Jese: 03001234567"><textarea id="custAddr" placeholder="Poora Address" rows="2"></textarea><input id="custLoc" placeholder="Google Map Link (Optional)"><button class="btn" onclick="placeOrder()">✅ Order Place Karo</button><div id="orderMsg" style="text-align:center;font-weight:700;margin-top:8px"></div></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyAACgPxUUouXdCekFyM0VgB6SJVt-aBq7U", authDomain: "saeed-store-786.firebaseapp.com", projectId: "saeed-store-786", storageBucket: "saeed-store-786.firebasestorage.app", messagingSenderId: "937777613688", appId: "1:937777613688:web:deffb07b587f299e56168d" };
+try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; loadAll(); }catch(e){ loadAll(); }
+</script>
+<script>
+function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+let products=JSON.parse(localStorage.getItem('saeed_products')||'[]');
+let categories=JSON.parse(localStorage.getItem('saeed_cats')||'[]');
+let events=JSON.parse(localStorage.getItem('saeed_events')||'[]');
+let deliveryCharge=parseInt(localStorage.getItem('saeed_delivery')||'100')||100;
+let cart=JSON.parse(localStorage.getItem('saeed_cart')||'[]');
+let searchQ='', activeCat='All';
+if(!products.length){ products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}]; }
+if(!categories.length){ categories=["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"]; }
+function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function lev(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
+function smartMatch(name,query){
+  if(!query) return true;
+  let q=query.toLowerCase().trim(); let n=String(name||'').toLowerCase();
+  if(n.includes(q)) return true;
+  let words=n.split(/[^a-z0-9]+/).filter(Boolean); let qWords=q.split(/[^a-z0-9]+/).filter(Boolean);
+  for(let qw of qWords){ let ok=false; for(let w of words){ if(w.includes(qw)) ok=true; if(lev(w,qw)<=2) ok=true; if(qw.length>=3 && w.startsWith(qw.slice(0,3))) ok=true; } if(!ok) return false; }
+  if(norm(n).includes(norm(q))) return true;
+  return true;
+}
+async function loadAll(){
+  if(window.fbDb && window.fbTools){
+    try{
+      const {doc,getDoc}=window.fbTools;
+      let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
+      if(s.exists()){ let d=s.data(); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
+      let e=await getDoc(doc(window.fbDb,"saeed_data","events"));
+      if(e.exists() && e.data().events){ events=e.data().events; localStorage.setItem('saeed_events',JSON.stringify(events)); }
+    }catch(err){}
+  }
+  renderCats(); renderEvents(); renderProducts(); updateCartBar();
+}
+function renderCats(){
+  let all=['All',...categories];
+  document.getElementById('catsBar').innerHTML=all.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');
+}
+function setCat(c){ activeCat=c; renderCats(); renderProducts(); }
+function renderEvents(){
+  let activeEvents=events.filter(e=>e.active===true || e.active==='true' || e.active===undefined);
+  let box=document.getElementById('eventsBox');
+  if(!activeEvents.length){ box.innerHTML=''; return; }
+  box.innerHTML=activeEvents.map(e=>`<div class="event-banner">${e.img?`<img src="${esc(e.img)}">`:''}<div class="event-body"><b>🎉 ${esc(e.title)}</b><p>${esc(e.desc||'')}</p><span class="small">${esc(e.date||'')}</span><br>${e.offer?`<span class="event-offer">${esc(e.offer)}</span>`:''}</div></div>`).join('');
+}
+function renderProducts(){
+  let filtered=products.filter(p=> smartMatch(p.name,searchQ) && (activeCat==='All' || p.cat===activeCat) );
+  let grid=document.getElementById('prodGrid');
+  document.getElementById('emptyMsg').style.display=filtered.length?'none':'block';
+  grid.innerHTML=filtered.map((p,i)=>{
+    let idx=products.indexOf(p);
+    let imgHtml=p.img?`<img src="${esc(p.img)}">`:`<div class="emoji">${p.emoji||'📦'}</div>`;
+    let variantHtml='';
+    if(p.variants && p.variants.length){
+      variantHtml=`<select class="variant" id="var-${idx}"><option value="-1">${esc(p.name)} - Rs ${p.price}</option>${p.variants.map((v,vi)=>`<option value="${vi}">${esc(v.label)} - Rs ${v.price}</option>`).join('')}</select>`;
+    }
+    let stockHtml=(p.stock||0)<=0?`<span class="stock out">Out of Stock</span>`:`<span class="stock">Stock: ${p.stock}</span>`;
+    return `<div class="card">${imgHtml}<b>${esc(p.name)}</b><span class="small">${esc(p.cat)}</span><br><span class="price">Rs ${p.price}</span>${p.oldPrice?`<span class="old">Rs ${p.oldPrice}</span>`:''}<br><span class="small">${esc(p.desc||'')}</span><br>${stockHtml}${variantHtml}<button class="btn" onclick="addToCart(${idx})" ${(p.stock||0)<=0?'disabled style="background:#ccc"':''}>+ Add to Cart</button></div>`;
+  }).join('');
+}
+function onSearch(v){ searchQ=v; renderProducts(); }
+function addToCart(idx){
+  let p=products[idx]; let sel=document.getElementById('var-'+idx);
+  let vIdx=sel?parseInt(sel.value):-1;
+  let name=p.name, price=p.price, img=p.img||'';
+  if(vIdx>=0){ let v=p.variants[vIdx]; name=p.name+' ('+v.label+')'; price=v.price; if(v.img) img=v.img; }
+  let found=cart.find(c=>c.name===name && c.price===price);
+  if(found) found.qty++;
+  else cart.push({name:name,price:price,qty:1,img:img});
+  localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar();
+}
+function updateCartBar(){
+  let total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  let count=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cartText').innerText='🛒 Cart: '+count+' Items • Rs '+total;
+}
+function openModal(id){ let el=document.getElementById(id); el.style.display='flex'; el.classList.add('open'); }
+function closeModal(id){ let el=document.getElementById(id); el.style.display='none'; el.classList.remove('open'); }
+function openCart(){
+  let box=document.getElementById('cartItems');
+  if(!cart.length){ box.innerHTML='<p>Cart Khali Hai</p>'; }
+  else{
+    box.innerHTML=cart.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><span><b>${esc(c.name)}</b><br><span class="small">Rs ${c.price} x ${c.qty}</span></span><span style="display:flex;gap:6px;align-items:center"><button onclick="changeQty(${i},-1)" style="width:28px;height:28px;border:none;border-radius:8px;background:#F0FDF4;font-weight:900">-</button><b>${c.qty}</b><button onclick="changeQty(${i},1)" style="width:28px;height:28px;border:none;border-radius:8px;background:#F0FDF4;font-weight:900">+</button> <button onclick="removeItem(${i})" style="border:none;background:#FEE2E2;color:#991B1B;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></span></div>`).join('')+`<p style="text-align:right;margin-top:10px"><b>Delivery: Rs ${deliveryCharge}</b><br><b>Total: Rs ${cart.reduce((a,c)=>a+c.price*c.qty,0)+deliveryCharge}</b></p>`;
+  }
+  openModal('cartModal');
+}
+function changeQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar(); openCart(); }
+function removeItem(i){ cart.splice(i,1); localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar(); openCart(); }
+async function placeOrder(){
+  let name=document.getElementById('custName').value.trim();
+  let phone=document.getElementById('custPhone').value.trim();
+  let addr=document.getElementById('custAddr').value.trim();
+  let msg=document.getElementById('orderMsg');
+  if(!cart.length){ msg.innerText='Cart Khali Hai'; return; }
+  if(!name || !phone || !addr){ msg.innerText='Naam, Phone aur Address likho'; return; }
+  let orders={}; try{ orders=JSON.parse(localStorage.getItem('saeed_orders')||'{}'); }catch(e){ orders={}; }
+  let id='ORD'+Date.now().toString().slice(-6);
+  let total=cart.reduce((a,c)=>a+c.price*c.qty,0)+deliveryCharge;
+  orders[id]={id:id,customer:name,phone:phone,address:addr,mapLink:document.getElementById('custLoc').value.trim(),items:cart,total:total,status:'pending',createdAt:Date.now()};
+  localStorage.setItem('saeed_orders',JSON.stringify(orders));
+  if(window.fbDb && window.fbTools){
+    try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","orders"), {orders:orders, updatedAt:Date.now()}, {merge:true}); }catch(e){}
+  }
+  cart=[]; localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar();
+  msg.style.color='#166534'; msg.innerText='✅ Order Place ho gaya! Order ID: '+id;
+  setTimeout(()=>{ closeModal('cartModal'); msg.innerText=''; }, 1500);
+}
+loadAll();
+</script>
+</body>
+</html>
