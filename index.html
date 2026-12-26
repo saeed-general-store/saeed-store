@@ -145,7 +145,7 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyAACgPxUUouXdCekFyM0VgB6SJVt-aBq7U", authDomain: "saeed-store-786.firebaseapp.com", projectId: "saeed-store-786", storageBucket: "saeed-store-786.firebasestorage.app", messagingSenderId: "937777613688", appId: "1:937777613688:web:deffb07b587f299e56168d" };
-try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; loadAll(); }catch(e){ loadAll(); }
+try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; window.__fbReady=true; if(window.__onFbReady) window.__onFbReady(); }catch(e){ window.__fbReady=true; if(window.__onFbReady) window.__onFbReady(); }
 </script>
 <script>
 function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -159,10 +159,16 @@ if(!categories.length){ categories=["Atta & Cheni","Dalain","Drinks & Juice","Bi
 function applyTheme(){
   let dark=localStorage.getItem('saeed_dark_mode')==='true';
   document.body.classList.toggle('dark',dark);
-  let t=document.getElementById('themeToggle'); if(t) t.checked=dark;
+  let t=document.getElementById('themeToggle'); if(t && t.checked!==dark) t.checked=dark;
 }
-function toggleDark(){ let t=document.getElementById('themeToggle'); localStorage.setItem('saeed_dark_mode',String(t.checked)); applyTheme(); }
-document.getElementById('themeToggle').addEventListener('change',toggleDark);
+function toggleDark(){
+  let t=document.getElementById('themeToggle');
+  let dark=t ? t.checked : (localStorage.getItem('saeed_dark_mode')!=='true');
+  localStorage.setItem('saeed_dark_mode',String(dark));
+  applyTheme();
+}
+let _tt=document.getElementById('themeToggle');
+if(_tt){ _tt.addEventListener('change',toggleDark); _tt.addEventListener('click',function(){ setTimeout(toggleDark,0); }); }
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 function lev(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
 function smartMatch(name,query){ if(!query) return true; let q=query.toLowerCase().trim(); let n=String(name||'').toLowerCase(); if(n.includes(q)) return true; let words=n.split(/[^a-z0-9]+/).filter(Boolean); let qWords=q.split(/[^a-z0-9]+/).filter(Boolean); for(let qw of qWords){ let ok=false; for(let w of words){ if(w.includes(qw)) ok=true; if(lev(w,qw)<=2) ok=true; if(qw.length>=3 && w.startsWith(qw.slice(0,3))) ok=true; } if(!ok) return false; } if(norm(n).includes(norm(q))) return true; return true; }
@@ -171,11 +177,13 @@ async function loadAll(){
     try{
       const {doc,getDoc}=window.fbTools;
       let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
-      if(s.exists()){ let d=s.data(); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
+      if(s.exists()){ let d=s.data(); if(d.products && d.products.length) products=d.products; if(d.categories && d.categories.length) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
     }catch(err){}
   }
   applyTheme(); renderCats(); renderProducts(); updateCartBar();
 }
+window.__onFbReady=loadAll;
+if(window.__fbReady) loadAll();
 function renderCats(){ let all=['All',...categories]; document.getElementById('categories').innerHTML=all.map(c=>`<button class="cat-pill ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join(''); }
 function setCat(c){ activeCat=c; renderCats(); renderProducts(); }
 function renderProducts(){
@@ -267,7 +275,7 @@ async function placeOrder(e){
   document.getElementById('cartContent').innerHTML=`<div class="empty"><div style="font-size:48px">🎉</div><h3>Order Place ho gaya!</h3><p>Order ID: ${id}<br>Total: Rs ${total}</p><button class="order-btn" onclick="closeOverlay('cartOverlay');renderProducts()">Continue shopping</button></div>`;
 }
 document.getElementById('year').innerText=new Date().getFullYear();
-applyTheme(); loadAll();
+applyTheme(); renderCats(); renderProducts(); updateCartBar();
 </script>
 </body>
 </html>
