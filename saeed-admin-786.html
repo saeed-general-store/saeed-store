@@ -7,30 +7,29 @@
 <style>
 :root{--ink:#24313b;--muted:#65717a;--accent:#315e68;--accent2:#a45f55;--glass:rgba(255,255,255,.27);--glass-strong:rgba(255,255,255,.48);--line:rgba(255,255,255,.55);--shadow:0 12px 36px rgba(47,57,62,.12);--page1:#f2e9dc;--page2:#dce9e5;--page3:#e8dce0;--pill:rgba(255,255,255,.32);--danger:#a34d4d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(125deg,var(--page1),var(--page2) 55%,var(--page3));background-attachment:fixed;overflow-x:hidden;transition:background .5s cubic-bezier(0,-0.02,0.4,1.25),color .5s cubic-bezier(0,-0.02,0.4,1.25)}
-body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(55px);opacity:.55;pointer-events:none;transition:background .5s cubic-bezier(0,-0.02,0.4,1.25)}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(125deg,var(--page1),var(--page2) 55%,var(--page3));background-attachment:fixed;overflow-x:hidden;transition:background .5s,color .5s}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(55px);opacity:.55;pointer-events:none;transition:background .5s}
 body:before{width:290px;height:290px;background:#c7d8cb;top:8%;left:-90px}
 body:after{width:330px;height:330px;background:#d8b9b5;right:-110px;bottom:2%}
 body.dark{--ink:#edf0f1;--muted:#b4bec3;--accent:#a9c5c6;--accent2:#d6a49b;--glass:rgba(34,39,43,.56);--glass-strong:rgba(40,46,50,.78);--line:rgba(255,255,255,.13);--shadow:0 12px 36px rgba(0,0,0,.28);--page1:#171b1e;--page2:#252a2e;--page3:#202428;--pill:rgba(255,255,255,.08)}
 body.dark:before{background:#33464a}body.dark:after{background:#4b3439}
-button,input,textarea,select{font:inherit;transition:background .5s cubic-bezier(0,-0.02,0.4,1.25),color .5s cubic-bezier(0,-0.02,0.4,1.25),border-color .5s cubic-bezier(0,-0.02,0.4,1.25)}button{cursor:pointer}
-.glass{background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);transition:background .5s cubic-bezier(0,-0.02,0.4,1.25),border-color .5s cubic-bezier(0,-0.02,0.4,1.25),box-shadow .5s cubic-bezier(0,-0.02,0.4,1.25)}
+button,input,textarea,select{font:inherit;transition:background .5s,color .5s,border-color .5s}button{cursor:pointer}
+.glass{background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);transition:background .5s,border-color .5s}
 .shell{width:min(1120px,calc(100% - 28px));margin:auto;padding-bottom:40px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;margin:14px auto 16px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,var(--accent),var(--accent2));color:white;font-size:23px;transition:background .5s}
 .brand h1{font-size:1.08rem;margin:0}.brand small{display:block;color:var(--muted);font-size:.7rem;margin-top:4px;transition:color .5s}
-.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--pill);color:var(--ink);font-size:18px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{white-space:nowrap;border:1px solid var(--line);background:var(--pill);color:var(--muted);padding:10px 16px;border-radius:999px;font-size:.8rem;font-weight:700}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.stat{padding:16px;text-align:center}.stat b{font-size:1.6rem;display:block}.stat span{font-size:.75rem;color:var(--muted);transition:color .5s}
+.stat{padding:16px;text-align:center}.stat b{font-size:1.6rem;display:block}.stat span{font-size:.75rem;color:var(--muted)}
 .card{padding:16px;margin-bottom:14px}
 .card h3{margin:0 0 12px;font-size:1rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:.72rem;color:var(--muted);font-weight:750;transition:color .5s}
+.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:.72rem;color:var(--muted);font-weight:750}
 .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:11px;padding:11px;outline:none;font-size:.85rem}
 .field textarea{resize:vertical;min-height:65px}
 .btn{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem}
@@ -39,14 +38,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .btn-edit{background:#E0F2FE;color:#075985;border:0;padding:8px 12px;border-radius:10px;font-weight:700;font-size:.75rem}
 .prod-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .prod{padding:12px;display:flex;gap:10px;align-items:center}
-.prod img{width:55px;height:55px;object-fit:contain;background:#fff;border-radius:10px;transition:background .5s}
+.prod img{width:55px;height:55px;object-fit:contain;background:#fff;border-radius:10px}
 .prod .em{font-size:32px;width:55px;text-align:center}
-.prod b{font-size:.85rem;display:block}.prod small{color:var(--muted);font-size:.72rem;transition:color .5s}
+.prod b{font-size:.85rem;display:block}.prod small{color:var(--muted);font-size:.72rem}
 .prod-actions{margin-left:auto;display:flex;gap:6px;flex-direction:column}
 .order{padding:14px;margin-bottom:12px}
 .order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.order b{font-size:.9rem}.order small{color:var(--muted);font-size:.75rem;transition:color .5s}
-.badge{padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:800;background:#FEF3C7;color:#92400E;transition:background .5s,color .5s}
+.order b{font-size:.9rem}.order small{color:var(--muted);font-size:.75rem}
+.badge{padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:800;background:#FEF3C7;color:#92400E}
 .badge.done{background:#DCFCE7;color:#166534}
 .cat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pill);margin-bottom:8px;font-size:.85rem;font-weight:700}
 .hidden{display:none}
@@ -54,28 +53,25 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .toast.show{display:block}
 .variant-row{display:flex;gap:6px;margin-bottom:6px}
 .variant-row input{flex:1}
-/* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
+/* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 */
 .sgs-theme-switch{--toggle-size:20px;--container-width:5.625em;--container-height:2.5em;--container-radius:6.25em;--container-light-bg:#3D7EAE;--container-night-bg:#1D1F2C;--circle-container-diameter:3.375em;--sun-moon-diameter:2.125em;--sun-bg:#ECCA2F;--moon-bg:#C4C9D1;--spot-color:#959DB1;--circle-container-offset:calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);--stars-color:#fff;--clouds-color:#F3FDFF;--back-clouds-color:#AACADF;--transition:.5s cubic-bezier(0,-0.02,0.4,1.25);--circle-transition:.3s cubic-bezier(0,-0.02,0.35,1.17)}
-.sgs-theme-switch,.sgs-theme-switch *,.sgs-theme-switch *::before,.sgs-theme-switch *::after{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;font-size:var(--toggle-size)}
-.sgs-theme-switch__container{width:var(--container-width);height:var(--container-height);background-color:var(--container-light-bg);border-radius:var(--container-radius);overflow:hidden;cursor:pointer;-webkit-box-shadow:0em -0.062em 0.062em rgba(0,0,0,0.25),0em 0.062em 0.125em rgba(255,255,255,0.94);box-shadow:0em -0.062em 0.062em rgba(0,0,0,0.25),0em 0.062em 0.125em rgba(255,255,255,0.94);-webkit-transition:var(--transition);-o-transition:var(--transition);transition:var(--transition);position:relative}
-.sgs-theme-switch__container::before{content:"";position:absolute;z-index:1;inset:0;-webkit-box-shadow:0em 0.05em 0.187em rgba(0,0,0,0.25) inset,0em 0.05em 0.187em rgba(0,0,0,0.25) inset;box-shadow:0em 0.05em 0.187em rgba(0,0,0,0.25) inset,0em 0.05em 0.187em rgba(0,0,0,0.25) inset;border-radius:var(--container-radius)}
+.sgs-theme-switch,.sgs-theme-switch *,.sgs-theme-switch *::before,.sgs-theme-switch *::after{box-sizing:border-box;margin:0;padding:0;font-size:var(--toggle-size)}
+.sgs-theme-switch__container{width:var(--container-width);height:var(--container-height);background-color:var(--container-light-bg);border-radius:var(--container-radius);overflow:hidden;cursor:pointer;transition:var(--transition);position:relative}
+.sgs-theme-switch__container::before{content:"";position:absolute;z-index:1;inset:0;border-radius:var(--container-radius)}
 .sgs-theme-switch__checkbox{display:none}
-.sgs-theme-switch__circle-container{width:var(--circle-container-diameter);height:var(--circle-container-diameter);background-color:rgba(255,255,255,0.1);position:absolute;left:var(--circle-container-offset);top:var(--circle-container-offset);border-radius:var(--container-radius);-webkit-box-shadow:inset 0 0 0 3.375em rgba(255,255,255,0.1),inset 0 0 0 3.375em rgba(255,255,255,0.1),0 0 0 0.625em rgba(255,255,255,0.1),0 0 0 1.25em rgba(255,255,255,0.1);box-shadow:inset 0 0 0 3.375em rgba(255,255,255,0.1),inset 0 0 0 3.375em rgba(255,255,255,0.1),0 0 0 0.625em rgba(255,255,255,0.1),0 0 0 1.25em rgba(255,255,255,0.1);display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-transition:var(--circle-transition);-o-transition:var(--circle-transition);transition:var(--circle-transition);pointer-events:none}
-.sgs-theme-switch__sun-moon-container{pointer-events:auto;position:relative;z-index:2;width:var(--sun-moon-diameter);height:var(--sun-moon-diameter);margin:auto;border-radius:var(--container-radius);background-color:var(--sun-bg);-webkit-box-shadow:0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset,0em -0.062em 0.062em 0em #a1872a inset;box-shadow:0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset,0em -0.062em 0.062em 0em #a1872a inset;-webkit-filter:drop-shadow(0.062em 0.125em 0.125em rgba(0,0,0,0.25)) drop-shadow(0em 0.062em 0.125em rgba(0,0,0,0.25));filter:drop-shadow(0.062em 0.125em 0.125em rgba(0,0,0,0.25)) drop-shadow(0em 0.062em 0.125em rgba(0,0,0,0.25));overflow:hidden;-webkit-transition:var(--transition);-o-transition:var(--transition);transition:var(--transition)}
-.sgs-theme-switch__moon{-webkit-transform:translateX(100%);-ms-transform:translateX(100%);transform:translateX(100%);width:100%;height:100%;background-color:var(--moon-bg);border-radius:inherit;-webkit-box-shadow:0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset,0em -0.062em 0.062em 0em #969696 inset;box-shadow:0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset,0em -0.062em 0.062em 0em #969696 inset;-webkit-transition:var(--transition);-o-transition:var(--transition);transition:var(--transition);position:relative}
-.sgs-theme-switch__spot{position:absolute;top:0.75em;left:0.312em;width:0.75em;height:0.75em;border-radius:var(--container-radius);background-color:var(--spot-color);-webkit-box-shadow:0em 0.0312em 0.062em rgba(0,0,0,0.25) inset;box-shadow:0em 0.0312em 0.062em rgba(0,0,0,0.25) inset}
+.sgs-theme-switch__circle-container{width:var(--circle-container-diameter);height:var(--circle-container-diameter);background-color:rgba(255,255,255,0.1);position:absolute;left:var(--circle-container-offset);top:var(--circle-container-offset);border-radius:var(--container-radius);display:flex;transition:var(--circle-transition);pointer-events:none}
+.sgs-theme-switch__sun-moon-container{pointer-events:auto;position:relative;z-index:2;width:var(--sun-moon-diameter);height:var(--sun-moon-diameter);margin:auto;border-radius:var(--container-radius);background-color:var(--sun-bg);overflow:hidden;transition:var(--transition)}
+.sgs-theme-switch__moon{transform:translateX(100%);width:100%;height:100%;background-color:var(--moon-bg);border-radius:inherit;transition:var(--transition);position:relative}
+.sgs-theme-switch__spot{position:absolute;top:0.75em;left:0.312em;width:0.75em;height:0.75em;border-radius:var(--container-radius);background-color:var(--spot-color)}
 .sgs-theme-switch__spot:nth-of-type(2){width:0.375em;height:0.375em;top:0.937em;left:1.375em}
 .sgs-theme-switch__spot:nth-last-of-type(3){width:0.25em;height:0.25em;top:0.312em;left:0.812em}
-.sgs-theme-switch__clouds{width:1.25em;height:1.25em;background-color:var(--clouds-color);border-radius:var(--container-radius);position:absolute;bottom:-0.625em;left:0.312em;-webkit-box-shadow:0.937em 0.312em var(--clouds-color),-0.312em -0.312em var(--back-clouds-color),1.437em 0.375em var(--clouds-color),0.5em -0.125em var(--back-clouds-color),2.187em 0 var(--clouds-color),1.25em -0.062em var(--back-clouds-color),2.937em 0.312em var(--clouds-color),2em -0.312em var(--back-clouds-color),3.625em -0.062em var(--clouds-color),2.625em 0em var(--back-clouds-color),4.5em -0.312em var(--clouds-color),3.375em -0.437em var(--back-clouds-color),4.625em -1.75em 0 0.437em var(--clouds-color),4em -0.625em var(--back-clouds-color),4.125em -2.125em 0 0.437em var(--back-clouds-color);box-shadow:0.937em 0.312em var(--clouds-color),-0.312em -0.312em var(--back-clouds-color),1.437em 0.375em var(--clouds-color),0.5em -0.125em var(--back-clouds-color),2.187em 0 var(--clouds-color),1.25em -0.062em var(--back-clouds-color),2.937em 0.312em var(--clouds-color),2em -0.312em var(--back-clouds-color),3.625em -0.062em var(--clouds-color),2.625em 0em var(--back-clouds-color),4.5em -0.312em var(--clouds-color),3.375em -0.437em var(--back-clouds-color),4.625em -1.75em 0 0.437em var(--clouds-color),4em -0.625em var(--back-clouds-color),4.125em -2.125em 0 0.437em var(--back-clouds-color);-webkit-transition:0.5s cubic-bezier(0,-0.02,0.4,1.25);-o-transition:0.5s cubic-bezier(0,-0.02,0.4,1.25);transition:0.5s cubic-bezier(0,-0.02,0.4,1.25)}
-.sgs-theme-switch__stars-container{position:absolute;color:var(--stars-color);top:-100%;left:0.312em;width:2.75em;height:auto;-webkit-transition:var(--transition);-o-transition:var(--transition);transition:var(--transition)}
+.sgs-theme-switch__clouds{width:1.25em;height:1.25em;background-color:var(--clouds-color);border-radius:var(--container-radius);position:absolute;bottom:-0.625em;left:0.312em;box-shadow:0.937em 0.312em var(--clouds-color),-0.312em -0.312em var(--back-clouds-color),1.437em 0.375em var(--clouds-color),0.5em -0.125em var(--back-clouds-color),2.187em 0 var(--clouds-color),1.25em -0.062em var(--back-clouds-color),2.937em 0.312em var(--clouds-color),2em -0.312em var(--back-clouds-color),3.625em -0.062em var(--clouds-color),2.625em 0em var(--back-clouds-color),4.5em -0.312em var(--clouds-color),3.375em -0.437em var(--back-clouds-color),4.625em -1.75em 0 0.437em var(--clouds-color),4em -0.625em var(--back-clouds-color),4.125em -2.125em 0 0.437em var(--back-clouds-color);transition:0.5s}
+.sgs-theme-switch__stars-container{position:absolute;color:var(--stars-color);top:-100%;left:0.312em;width:2.75em;height:auto;transition:var(--transition)}
 .sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container{background-color:var(--container-night-bg)}
 .sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__circle-container{left:calc(100% - var(--circle-container-offset) - var(--circle-container-diameter))}
-.sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__circle-container:hover{left:calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em)}
-.sgs-theme-switch__circle-container:hover{left:calc(var(--circle-container-offset) + 0.187em)}
-.sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__moon{-webkit-transform:translate(0);-ms-transform:translate(0);transform:translate(0)}
+.sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__moon{transform:translate(0)}
 .sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__clouds{bottom:-4.062em}
-.sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__stars-container{top:50%;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}
+.sgs-theme-switch__checkbox:checked + .sgs-theme-switch__container .sgs-theme-switch__stars-container{top:50%;transform:translateY(-50%)}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.prod-list,.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -83,8 +79,7 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 <div class="shell">
 <header class="glass">
 <div class="brand"><div class="logo">🛍️</div><div><h1>Saeed General Store</h1><small>ADMIN PANEL • GLASS EDITION</small></div></div>
-<div style="display:flex;gap:8px;align-items:center"><a href="index.html" target="_blank" style="text-decoration:none"><button class="icon-btn" title="View Store">👁️</button></a>
-<!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 | MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) -->
+<div style="display:flex;gap:8px;align-items:center">
 <label class="sgs-theme-switch">
 <input type="checkbox" class="sgs-theme-switch__checkbox" id="themeToggle">
 <div class="sgs-theme-switch__container">
@@ -111,13 +106,11 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 <button class="tab" onclick="showTab('settings')">⚙️ Settings</button>
 </div>
 
-<!-- PRODUCTS -->
 <div id="tab-products">
 <div class="card glass"><div style="display:flex;gap:8px"><input id="prodSearch" placeholder="🔍 Search Product..." oninput="renderProducts()" style="flex:1;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink);outline:none"><select id="prodFilter" onchange="renderProducts()" style="padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink)"><option value="All">All Categories</option></select></div></div>
 <div class="prod-list" id="prodList"></div>
 </div>
 
-<!-- ADD / EDIT -->
 <div id="tab-add" class="hidden">
 <div class="card glass"><h3 id="formTitle">➕ New Product</h3><div class="grid2">
 <div class="field"><label>Product Name *</label><input id="pName" placeholder="Jese: Lux Soap"></div>
@@ -132,17 +125,14 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 </div><br><button class="btn" onclick="saveProduct()" style="width:100%">💾 Save Product</button><button class="btn btn2" onclick="clearForm()" style="width:100%;margin-top:8px">Clear</button><input type="hidden" id="editIdx" value="-1"></div>
 </div>
 
-<!-- ORDERS -->
 <div id="tab-orders" class="hidden">
 <div class="card glass"><h3>🛒 Orders <button class="btn btn2" onclick="loadOrders()" style="float:right;padding:8px 12px">🔄 Refresh</button></h3><div id="orderList"></div></div>
 </div>
 
-<!-- CATS -->
 <div id="tab-cats" class="hidden">
 <div class="card glass"><h3>📂 Categories</h3><div style="display:flex;gap:8px"><input id="newCat" placeholder="Nayi Category - Jese: Bakery" style="flex:1;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink)"><button class="btn" onclick="addCat()">Add</button></div><br><div id="catList"></div></div>
 </div>
 
-<!-- SETTINGS -->
 <div id="tab-settings" class="hidden">
 <div class="card glass"><h3>⚙️ Settings</h3><div class="grid2"><div class="field"><label>Delivery Charge (Rs)</label><input id="deliveryInput" type="number"></div><div class="field"><label>Store Name</label><input value="Saeed General Store" disabled></div></div><br><button class="btn" onclick="saveSettings()">Save Settings</button><br><br><button class="btn btn2" onclick="exportData()" style="width:100%">📥 Backup Download</button></div>
 </div>
@@ -154,109 +144,113 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyAACgPxUUouXdCekFyM0VgB6SJVt-aBq7U", authDomain: "saeed-store-786.firebaseapp.com", projectId: "saeed-store-786", storageBucket: "saeed-store-786.firebasestorage.app", messagingSenderId: "937777613688", appId: "1:937777613688:web:deffb07b587f299e56168d" };
-try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; loadAll(); }catch(e){ loadAll(); }
+try{ const app = initializeApp(firebaseConfig); window.fbDb = getFirestore(app); window.fbTools = {doc,getDoc,setDoc}; }catch(e){}
 </script>
 <script>
-function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-let products=JSON.parse(localStorage.getItem('saeed_products')||'[]');
-let categories=JSON.parse(localStorage.getItem('saeed_cats')||'[]');
-let deliveryCharge=parseInt(localStorage.getItem('saeed_delivery')||'100')||100;
-let orders=JSON.parse(localStorage.getItem('saeed_orders')||'{}');
-if(!categories.length) categories=["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"];
-if(!products.length) products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}];
-
-function toast(m){ let t=document.getElementById('toast'); t.innerText=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
-function applyDark(){ let d=localStorage.getItem('saeed_dark_mode')==='true'; document.body.classList.toggle('dark',d); let t=document.getElementById('themeToggle'); if(t) t.checked=d; }
-document.getElementById('themeToggle').addEventListener('change',()=>{ let t=document.getElementById('themeToggle'); localStorage.setItem('saeed_dark_mode',String(t.checked)); applyDark(); });
-function showTab(name){ ['products','add','orders','cats','settings'].forEach(n=>{ document.getElementById('tab-'+n).classList.toggle('hidden',n!==name); }); document.querySelectorAll('.tab').forEach((b,i)=>{ let names=['products','add','orders','cats','settings']; b.classList.toggle('active',names[i]===name); }); if(name==='orders') loadOrders(); if(name==='cats') renderCats(); }
+function esc(s){ if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+var products = JSON.parse(localStorage.getItem('saeed_products') || '[]');
+var categories = JSON.parse(localStorage.getItem('saeed_cats') || '[]');
+var deliveryCharge = parseInt(localStorage.getItem('saeed_delivery') || '100') || 100;
+var orders = JSON.parse(localStorage.getItem('saeed_orders') || '{}');
+if(!categories.length) categories = ["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"];
+if(!products.length) products = [{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}];
+function toast(m){ var t = document.getElementById('toast'); t.innerText = m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); },2000); }
+function applyDark(){ var d = localStorage.getItem('saeed_dark_mode') === 'true'; document.body.classList.toggle('dark', d); var t = document.getElementById('themeToggle'); if(t) t.checked = d; }
+var themeBtn = document.getElementById('themeToggle');
+if(themeBtn){ themeBtn.addEventListener('change', function(){ var t = document.getElementById('themeToggle'); localStorage.setItem('saeed_dark_mode', String(t.checked)); applyDark(); }); }
+function showTab(name){ var names = ['products','add','orders','cats','settings']; for(var i=0;i<names.length;i++){ document.getElementById('tab-'+names[i]).classList.toggle('hidden', names[i]!==name); } var tabs = document.querySelectorAll('.tab'); for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle('active', names[i]===name); } if(name==='orders') loadOrders(); if(name==='cats') renderCats(); }
 async function saveToFirebase(){
   if(!window.fbDb) return;
-  try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","main"),{products,categories,deliveryCharge,updatedAt:Date.now()},{merge:true}); }catch(e){}
+  try{ var docFn = window.fbTools.doc; var setFn = window.fbTools.setDoc; await setFn(docFn(window.fbDb,"saeed_data","main"), {products:products,categories:categories,deliveryCharge:deliveryCharge,updatedAt:Date.now()}, {merge:true}); }catch(e){}
 }
 async function saveToFirebaseOrders(){
   if(!window.fbDb) return;
-  try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","orders"),{orders,updatedAt:Date.now()},{merge:true}); }catch(e){}
+  try{ var docFn = window.fbTools.doc; var setFn = window.fbTools.setDoc; await setFn(docFn(window.fbDb,"saeed_data","orders"), {orders:orders,updatedAt:Date.now()}, {merge:true}); }catch(e){}
 }
 async function loadAll(){
   if(window.fbDb && window.fbTools){
     try{
-      const {doc,getDoc}=window.fbTools;
-      let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
-      if(s.exists()){ let d=s.data(); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; }
-      let o=await getDoc(doc(window.fbDb,"saeed_data","orders"));
-      if(o.exists() && o.data().orders){ orders=o.data().orders; localStorage.setItem('saeed_orders',JSON.stringify(orders)); }
+      var docFn = window.fbTools.doc; var getFn = window.fbTools.getDoc;
+      var s = await getFn(docFn(window.fbDb,"saeed_data","main"));
+      if(s.exists()){ var d = s.data(); if(d.products && d.products.length) products = d.products; if(d.categories && d.categories.length) categories = d.categories; if(d.deliveryCharge) deliveryCharge = d.deliveryCharge; }
+      var o = await getFn(docFn(window.fbDb,"saeed_data","orders"));
+      if(o.exists() && o.data().orders){ orders = o.data().orders; localStorage.setItem('saeed_orders', JSON.stringify(orders)); }
     }catch(err){}
   }
-  localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories));
+  localStorage.setItem('saeed_products', JSON.stringify(products)); localStorage.setItem('saeed_cats', JSON.stringify(categories));
   applyDark(); renderAll();
 }
-function renderAll(){ renderStats(); renderProducts(); renderCats(); loadOrders(); fillCatSelects(); document.getElementById('deliveryInput').value=deliveryCharge; addVariantRow(); }
+function renderAll(){ renderStats(); renderProducts(); renderCats(); loadOrders(); fillCatSelects(); document.getElementById('deliveryInput').value = deliveryCharge; addVariantRow(); }
 function renderStats(){
-  let orderArr=Object.values(orders);
-  document.getElementById('statProd').innerText=products.length;
-  document.getElementById('statOrders').innerText=orderArr.length;
-  document.getElementById('statPending').innerText=orderArr.filter(o=>o.status==='pending').length;
-  document.getElementById('statSale').innerText='Rs '+orderArr.reduce((a,o)=>a+(o.total||0),0).toLocaleString();
+  var orderArr = Object.values(orders);
+  document.getElementById('statProd').innerText = products.length;
+  document.getElementById('statOrders').innerText = orderArr.length;
+  var pending = 0; for(var i=0;i<orderArr.length;i++){ if(orderArr[i].status==='pending') pending++; }
+  document.getElementById('statPending').innerText = pending;
+  var total = 0; for(var i=0;i<orderArr.length;i++){ total += (orderArr[i].total || 0); }
+  document.getElementById('statSale').innerText = 'Rs ' + total.toLocaleString();
 }
 function fillCatSelects(){
-  document.getElementById('pCat').innerHTML=categories.map(c=>`<option>${esc(c)}</option>`).join('');
-  document.getElementById('prodFilter').innerHTML=`<option value="All">All Categories</option>`+categories.map(c=>`<option>${esc(c)}</option>`).join('');
+  document.getElementById('pCat').innerHTML = categories.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+  document.getElementById('prodFilter').innerHTML = '<option value="All">All Categories</option>' + categories.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
 }
 function renderProducts(){
-  let q=(document.getElementById('prodSearch').value||'').toLowerCase();
-  let f=document.getElementById('prodFilter').value||'All';
-  let list=document.getElementById('prodList');
-  let filtered=products.filter((p,i)=>{ if(f!=='All' && p.cat!==f) return false; if(q && !p.name.toLowerCase().includes(q)) return false; return true; });
-  if(!filtered.length){ list.innerHTML=`<div class="card glass" style="grid-column:1/-1;text-align:center;color:var(--muted)">No Products Found</div>`; return; }
-  list.innerHTML=filtered.map(p=>{ let idx=products.indexOf(p); return `<div class="prod glass"><div>${p.img?`<img src="${esc(p.img)}">`:`<div class="em">${p.emoji||'📦'}</div>`}</div><div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.cat)} • Rs ${p.price} • Stock: ${p.stock||0}</small></div><div class="prod-actions"><button class="btn-edit" onclick="editProduct(${idx})">Edit</button><button class="btn-del" onclick="deleteProduct(${idx})">Delete</button></div></div>`; }).join('');
+  var q = (document.getElementById('prodSearch').value || '').toLowerCase();
+  var f = document.getElementById('prodFilter').value || 'All';
+  var list = document.getElementById('prodList');
+  var filtered = products.filter(function(p){ if(f!=='All' && p.cat!==f) return false; if(q && p.name.toLowerCase().indexOf(q)===-1) return false; return true; });
+  if(!filtered.length){ list.innerHTML = '<div class="card glass" style="grid-column:1/-1;text-align:center;color:var(--muted)">No Products Found</div>'; return; }
+  list.innerHTML = filtered.map(function(p){ var idx = products.indexOf(p); return '<div class="prod glass"><div>' + (p.img ? '<img src="' + esc(p.img) + '">' : '<div class="em">' + (p.emoji || '📦') + '</div>') + '</div><div style="min-width:0"><b>' + esc(p.name) + '</b><small>' + esc(p.cat) + ' • Rs ' + p.price + ' • Stock: ' + (p.stock || 0) + '</small></div><div class="prod-actions"><button class="btn-edit" onclick="editProduct(' + idx + ')">Edit</button><button class="btn-del" onclick="deleteProduct(' + idx + ')">Delete</button></div></div>'; }).join('');
 }
-function addVariantRow(label='',price='',img=''){
-  let box=document.getElementById('variantBox');
-  let div=document.createElement('div'); div.className='variant-row';
-  div.innerHTML=`<input placeholder="Label - Jese: 1kg" value="${esc(label)}" class="v-label"><input placeholder="Price" type="number" value="${price}" class="v-price"><input placeholder="Image URL (Opt)" value="${esc(img)}" class="v-img"><button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button>`;
+function addVariantRow(label,price,img){
+  label = label || ''; price = price || ''; img = img || '';
+  var box = document.getElementById('variantBox');
+  var div = document.createElement('div'); div.className = 'variant-row';
+  div.innerHTML = '<input placeholder="Label - Jese: 1kg" value="' + esc(label) + '" class="v-label"><input placeholder="Price" type="number" value="' + price + '" class="v-price"><input placeholder="Image URL (Opt)" value="' + esc(img) + '" class="v-img"><button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button>';
   box.appendChild(div);
 }
 function getVariants(){
-  let rows=document.querySelectorAll('#variantBox .variant-row'); let arr=[];
-  rows.forEach(r=>{ let l=r.querySelector('.v-label').value.trim(); let pr=parseInt(r.querySelector('.v-price').value)||0; let im=r.querySelector('.v-img').value.trim(); if(l) arr.push({label:l,price:pr,img:im}); });
+  var rows = document.querySelectorAll('#variantBox .variant-row'); var arr = [];
+  for(var i=0;i<rows.length;i++){ var l = rows[i].querySelector('.v-label').value.trim(); var pr = parseInt(rows[i].querySelector('.v-price').value) || 0; var im = rows[i].querySelector('.v-img').value.trim(); if(l) arr.push({label:l,price:pr,img:im}); }
   return arr;
 }
 function saveProduct(){
-  let name=document.getElementById('pName').value.trim();
-  let price=parseInt(document.getElementById('pPrice').value)||0;
+  var name = document.getElementById('pName').value.trim();
+  var price = parseInt(document.getElementById('pPrice').value) || 0;
   if(!name || !price){ toast('Naam aur Price likho'); return; }
-  let obj={name:name,cat:document.getElementById('pCat').value,price:price,oldPrice:parseInt(document.getElementById('pOld').value)||0,stock:parseInt(document.getElementById('pStock').value)||0,emoji:document.getElementById('pEmoji').value||'📦',img:document.getElementById('pImg').value.trim(),desc:document.getElementById('pDesc').value.trim(),variants:getVariants()};
-  let idx=parseInt(document.getElementById('editIdx').value);
+  var obj = {name:name,cat:document.getElementById('pCat').value,price:price,oldPrice:parseInt(document.getElementById('pOld').value)||0,stock:parseInt(document.getElementById('pStock').value)||0,emoji:document.getElementById('pEmoji').value||'📦',img:document.getElementById('pImg').value.trim(),desc:document.getElementById('pDesc').value.trim(),variants:getVariants()};
+  var idx = parseInt(document.getElementById('editIdx').value);
   if(idx>=0){ products[idx]=obj; toast('Product Update ho gaya'); } else { products.push(obj); toast('Product Add ho gaya'); }
-  localStorage.setItem('saeed_products',JSON.stringify(products)); saveToFirebase(); clearForm(); renderStats(); renderProducts(); showTab('products');
+  localStorage.setItem('saeed_products', JSON.stringify(products)); saveToFirebase(); clearForm(); renderStats(); renderProducts(); showTab('products');
 }
 function editProduct(idx){
-  let p=products[idx]; document.getElementById('editIdx').value=idx;
-  document.getElementById('formTitle').innerText='✏️ Edit Product';
-  document.getElementById('pName').value=p.name; document.getElementById('pCat').value=p.cat; document.getElementById('pPrice').value=p.price; document.getElementById('pOld').value=p.oldPrice||''; document.getElementById('pStock').value=p.stock||0; document.getElementById('pEmoji').value=p.emoji||''; document.getElementById('pImg').value=p.img||''; document.getElementById('pDesc').value=p.desc||'';
-  document.getElementById('variantBox').innerHTML='';
-  if(p.variants && p.variants.length) p.variants.forEach(v=>addVariantRow(v.label,v.price,v.img||'')); else addVariantRow();
+  var p = products[idx]; document.getElementById('editIdx').value = idx;
+  document.getElementById('formTitle').innerText = '✏️ Edit Product';
+  document.getElementById('pName').value = p.name; document.getElementById('pCat').value = p.cat; document.getElementById('pPrice').value = p.price; document.getElementById('pOld').value = p.oldPrice || ''; document.getElementById('pStock').value = p.stock || 0; document.getElementById('pEmoji').value = p.emoji || ''; document.getElementById('pImg').value = p.img || ''; document.getElementById('pDesc').value = p.desc || '';
+  document.getElementById('variantBox').innerHTML = '';
+  if(p.variants && p.variants.length){ for(var i=0;i<p.variants.length;i++){ addVariantRow(p.variants[i].label, p.variants[i].price, p.variants[i].img || ''); } } else { addVariantRow(); }
   showTab('add'); window.scrollTo(0,0);
 }
-function deleteProduct(idx){ if(!confirm('Delete karna hai?')) return; products.splice(idx,1); localStorage.setItem('saeed_products',JSON.stringify(products)); saveToFirebase(); renderStats(); renderProducts(); toast('Delete ho gaya'); }
-function clearForm(){ document.getElementById('editIdx').value=-1; document.getElementById('formTitle').innerText='➕ New Product'; ['pName','pPrice','pOld','pStock','pEmoji','pImg','pDesc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('variantBox').innerHTML=''; addVariantRow(); }
+function deleteProduct(idx){ if(!confirm('Delete karna hai?')) return; products.splice(idx,1); localStorage.setItem('saeed_products', JSON.stringify(products)); saveToFirebase(); renderStats(); renderProducts(); toast('Delete ho gaya'); }
+function clearForm(){ document.getElementById('editIdx').value = -1; document.getElementById('formTitle').innerText = '➕ New Product'; var ids = ['pName','pPrice','pOld','pStock','pEmoji','pImg','pDesc']; for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).value=''; } document.getElementById('variantBox').innerHTML=''; addVariantRow(); }
 function loadOrders(){
-  let list=document.getElementById('orderList');
-  let arr=Object.values(orders).sort((a,b)=>b.createdAt-a.createdAt);
-  if(!arr.length){ list.innerHTML='<p style="color:var(--muted);text-align:center">Abhi koi Order nahi hai</p>'; return; }
-  list.innerHTML=arr.map(o=>`<div class="order glass"><div class="order-top"><div><b>${esc(o.id)} - ${esc(o.customer)}</b><br><small>📞 ${esc(o.phone)} • 📍 ${esc(o.address)}</small><br><small>${o.mapLink?`<a href="${esc(o.mapLink)}" target="_blank">📍 Map Dekho</a>`:''}</small></div><div style="text-align:right"><span class="badge ${o.status==='done'?'done':''}">${o.status==='done'?'✅ Done':'⏳ Pending'}</span><br><b>Rs ${o.total}</b></div></div><div style="margin:8px 0;font-size:.8rem">${o.items.map(i=>`${esc(i.name)} x ${i.qty} - Rs ${i.price*i.qty}`).join('<br>')}</div><div style="display:flex;gap:6px"><button class="btn" onclick="markDone('${o.id}')" style="padding:8px 12px;font-size:.75rem">✅ Done Karo</button><button class="btn-del" onclick="deleteOrder('${o.id}')">Delete</button><a href="https://wa.me/92${String(o.phone).replace(/^0/,'').replace(/[^0-9]/g,'')}" target="_blank" style="text-decoration:none"><button type="button" class="btn btn2" style="padding:8px 12px;font-size:.75rem">💬 WhatsApp</button></a></div></div>`).join('');
+  var list = document.getElementById('orderList');
+  var arr = Object.values(orders).sort(function(a,b){ return b.createdAt - a.createdAt; });
+  if(!arr.length){ list.innerHTML = '<p style="color:var(--muted);text-align:center">Abhi koi Order nahi hai</p>'; return; }
+  list.innerHTML = arr.map(function(o){ return '<div class="order glass"><div class="order-top"><div><b>' + esc(o.id) + ' - ' + esc(o.customer) + '</b><br><small>📞 ' + esc(o.phone) + ' • 📍 ' + esc(o.address) + '</small><br><small>' + (o.mapLink ? '<a href="' + esc(o.mapLink) + '" target="_blank">📍 Map Dekho</a>' : '') + '</small></div><div style="text-align:right"><span class="badge ' + (o.status==='done' ? 'done' : '') + '">' + (o.status==='done' ? '✅ Done' : '⏳ Pending') + '</span><br><b>Rs ' + o.total + '</b></div></div><div style="margin:8px 0;font-size:.8rem">' + o.items.map(function(it){ return esc(it.name) + ' x ' + it.qty + ' - Rs ' + (it.price*it.qty); }).join('<br>') + '</div><div style="display:flex;gap:6px"><button class="btn" onclick="markDone(\'' + o.id + '\')" style="padding:8px 12px;font-size:.75rem">✅ Done Karo</button><button class="btn-del" onclick="deleteOrder(\'' + o.id + '\')">Delete</button><a href="https://wa.me/92' + String(o.phone).replace(/^0/,'').replace(/[^0-9]/g,'') + '" target="_blank" style="text-decoration:none"><button type="button" class="btn btn2" style="padding:8px 12px;font-size:.75rem">💬 WhatsApp</button></a></div></div>'; }).join('');
 }
-function markDone(id){ orders[id].status='done'; localStorage.setItem('saeed_orders',JSON.stringify(orders)); saveToFirebaseOrders(); loadOrders(); renderStats(); toast('Order Done!'); }
-function deleteOrder(id){ if(!confirm('Delete?')) return; delete orders[id]; localStorage.setItem('saeed_orders',JSON.stringify(orders)); saveToFirebaseOrders(); loadOrders(); renderStats(); }
+function markDone(id){ orders[id].status = 'done'; localStorage.setItem('saeed_orders', JSON.stringify(orders)); saveToFirebaseOrders(); loadOrders(); renderStats(); toast('Order Done!'); }
+function deleteOrder(id){ if(!confirm('Delete?')) return; delete orders[id]; localStorage.setItem('saeed_orders', JSON.stringify(orders)); saveToFirebaseOrders(); loadOrders(); renderStats(); }
 function renderCats(){
-  document.getElementById('catList').innerHTML=categories.map((c,i)=>`<div class="cat-row"><span>${esc(c)}</span><button class="btn-del" onclick="deleteCat(${i})">Delete</button></div>`).join('');
+  document.getElementById('catList').innerHTML = categories.map(function(c,i){ return '<div class="cat-row"><span>' + esc(c) + '</span><button class="btn-del" onclick="deleteCat(' + i + ')">Delete</button></div>'; }).join('');
   fillCatSelects();
 }
-function addCat(){ let v=document.getElementById('newCat').value.trim(); if(!v) return; categories.push(v); document.getElementById('newCat').value=''; localStorage.setItem('saeed_cats',JSON.stringify(categories)); saveToFirebase(); renderCats(); toast('Category Add ho gayi'); }
-function deleteCat(i){ categories.splice(i,1); localStorage.setItem('saeed_cats',JSON.stringify(categories)); saveToFirebase(); renderCats(); }
-function saveSettings(){ deliveryCharge=parseInt(document.getElementById('deliveryInput').value)||100; localStorage.setItem('saeed_delivery',String(deliveryCharge)); saveToFirebase(); toast('Settings Save ho gayi'); }
-function exportData(){ let data={products,categories,orders,deliveryCharge}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='saeed-backup.json'; a.click(); }
-applyDark(); loadAll();
+function addCat(){ var v = document.getElementById('newCat').value.trim(); if(!v) return; categories.push(v); document.getElementById('newCat').value=''; localStorage.setItem('saeed_cats', JSON.stringify(categories)); saveToFirebase(); renderCats(); toast('Category Add ho gayi'); }
+function deleteCat(i){ categories.splice(i,1); localStorage.setItem('saeed_cats', JSON.stringify(categories)); saveToFirebase(); renderCats(); }
+function saveSettings(){ deliveryCharge = parseInt(document.getElementById('deliveryInput').value) || 100; localStorage.setItem('saeed_delivery', String(deliveryCharge)); saveToFirebase(); toast('Settings Save ho gayi'); }
+function exportData(){ var data = {products:products,categories:categories,orders:orders,deliveryCharge:deliveryCharge}; var blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'saeed-backup.json'; a.click(); }
+applyDark(); renderAll();
+setTimeout(loadAll, 500);
 </script>
 </body>
 </html>
