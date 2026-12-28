@@ -83,8 +83,6 @@ body.dark .stock{background:rgba(20,25,28,.8);color:#c4dfdf}
 footer{text-align:center;color:var(--muted);font-size:.72rem;padding:30px 5px 5px;transition:color .5s}
 .toast{position:fixed;z-index:40;left:50%;bottom:85px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#243b40;color:#fff;padding:10px 15px;border-radius:12px;font-size:.8rem;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 .sgs-theme-switch{--toggle-size:20px;--container-width:5.625em;--container-height:2.5em;--container-radius:6.25em;--container-light-bg:#3D7EAE;--container-night-bg:#1D1F2C;--circle-container-diameter:3.375em;--sun-moon-diameter:2.125em;--sun-bg:#ECCA2F;--moon-bg:#C4C9D1;--spot-color:#959DB1;--circle-container-offset:calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);--stars-color:#fff;--clouds-color:#F3FDFF;--back-clouds-color:#AACADF;--transition:.5s cubic-bezier(0,-0.02,0.4,1.25);--circle-transition:.3s cubic-bezier(0,-0.02,0.35,1.17)}
 .sgs-theme-switch,.sgs-theme-switch *,.sgs-theme-switch *::before,.sgs-theme-switch *::after{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;font-size:var(--toggle-size)}
 .sgs-theme-switch__container{width:var(--container-width);height:var(--container-height);background-color:var(--container-light-bg);border-radius:var(--container-radius);overflow:hidden;cursor:pointer;-webkit-box-shadow:0em -0.062em 0.062em rgba(0,0,0,0.25),0em 0.062em 0.125em rgba(255,255,255,0.94);box-shadow:0em -0.062em 0.062em rgba(0,0,0,0.25),0em 0.062em 0.125em rgba(255,255,255,0.94);-webkit-transition:var(--transition);-o-transition:var(--transition);transition:var(--transition);position:relative}
@@ -115,7 +113,6 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
   <header class="glass">
     <div class="brand"><div class="logo">🛍️</div><div><h1>Saeed General Store</h1><small>EVERYDAY ESSENTIALS, DELIVERED</small></div></div>
     <div class="header-actions">
-      <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 | MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) -->
       <label class="sgs-theme-switch">
         <input type="checkbox" class="sgs-theme-switch__checkbox" id="themeToggle">
         <div class="sgs-theme-switch__container">
@@ -156,29 +153,32 @@ let cart=JSON.parse(localStorage.getItem('saeed_cart')||'[]');
 let activeCat='All', searchQ='', selectedVariantIdx=-1, currentDetailIdx=-1;
 if(!products.length){ products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}]; }
 if(!categories.length){ categories=["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"]; }
+// --- THEME FIX: Sirf 1 listener, double toggle khatam ---
 function applyTheme(){
   let dark=localStorage.getItem('saeed_dark_mode')==='true';
   document.body.classList.toggle('dark',dark);
-  let t=document.getElementById('themeToggle'); if(t && t.checked!==dark) t.checked=dark;
+  let t=document.getElementById('themeToggle');
+  if(t) t.checked=dark;
 }
 function toggleDark(){
   let t=document.getElementById('themeToggle');
-  let dark=t ? t.checked : (localStorage.getItem('saeed_dark_mode')!=='true');
+  let dark=t ? t.checked : false;
   localStorage.setItem('saeed_dark_mode',String(dark));
-  applyTheme();
+  document.body.classList.toggle('dark',dark);
 }
 let _tt=document.getElementById('themeToggle');
-if(_tt){ _tt.addEventListener('change',toggleDark); _tt.addEventListener('click',function(){ setTimeout(toggleDark,0); }); }
+if(_tt){ _tt.addEventListener('change',toggleDark); }
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 function lev(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
 function smartMatch(name,query){ if(!query) return true; let q=query.toLowerCase().trim(); let n=String(name||'').toLowerCase(); if(n.includes(q)) return true; let words=n.split(/[^a-z0-9]+/).filter(Boolean); let qWords=q.split(/[^a-z0-9]+/).filter(Boolean); for(let qw of qWords){ let ok=false; for(let w of words){ if(w.includes(qw)) ok=true; if(lev(w,qw)<=2) ok=true; if(qw.length>=3 && w.startsWith(qw.slice(0,3))) ok=true; } if(!ok) return false; } if(norm(n).includes(norm(q))) return true; return true; }
+// --- PRODUCTS FIX: Khali Firebase se purana data mat urao ---
 async function loadAll(){
   if(window.fbDb && window.fbTools){
     try{
       const {doc,getDoc}=window.fbTools;
       let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
-      if(s.exists()){ let d=s.data(); if(d.products && d.products.length) products=d.products; if(d.categories && d.categories.length) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
-    }catch(err){}
+      if(s.exists()){ let d=s.data(); if(d.products && d.products.length>0){ products=d.products; localStorage.setItem('saeed_products',JSON.stringify(products)); } if(d.categories && d.categories.length) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
+    }catch(err){ console.log('Firebase load fail, local data rakha',err); }
   }
   applyTheme(); renderCats(); renderProducts(); updateCartBar();
 }
