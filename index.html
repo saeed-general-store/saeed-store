@@ -119,11 +119,10 @@ footer{text-align:center;color:var(--muted);font-size:.72rem;padding:30px 5px 5p
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyAACgPxUUouXdCekFyM0VgB6SJVt-aBq7U", authDomain: "saeed-store-786.firebaseapp.com", projectId: "saeed-store-786", storageBucket: "saeed-store-786.firebasestorage.app", messagingSenderId: "937777613688", appId: "1:937777613688:web:deffb07b587f299e56168d" };
-try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; window.__fbReady=true; if(window.__onFbReady) window.__onFbReady(); }catch(e){ window.__fbReady=true; if(window.__onFbReady) window.__onFbReady(); }
+try{ const app=initializeApp(firebaseConfig); window.fbDb=getFirestore(app); window.fbTools={doc,getDoc,setDoc}; loadAll(); }catch(e){ loadAll(); }
 </script>
 <script>
 function esc(s){if(s==null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function safeParse(key, fallback){ try{ let v=JSON.parse(localStorage.getItem(key)||''); if(Array.isArray(v)) return v; if(v && typeof v==='object') return v; return fallback; }catch(e){ return fallback; } }
 const PRESET_EVENTS=[
 {id:'ramadan',title:'Ramadan Sale',type:'sale',discount:15,desc:'Ramadan Mubarak - Sab Kuch Sasta',primary:'#065F46',dark:'#022C22',accent:'#D4AF37'},
 {id:'eid-fitr',title:'Eid-ul-Fitr',type:'sale',discount:20,desc:'Meethi Eid - Meethi Bachat',primary:'#166534',dark:'#052E16',accent:'#F59E0B'},
@@ -161,10 +160,10 @@ const PRESET_EVENTS=[
 {id:'sale-11',title:'11.11 Sale',type:'sale',discount:11,desc:'11.11 - Sab Se Bari Sale',primary:'#7C3AED',dark:'#2E1065',accent:'#F59E0B'},
 {id:'sale-12',title:'12.12 Sale',type:'sale',discount:12,desc:'12.12 - Saal Ki Aakhri Sale',primary:'#DC2626',dark:'#450A0A',accent:'#F59E0B'},
 ];
-let products=safeParse('saeed_products',[]);
-let categories=safeParse('saeed_cats',[]);
+let products=JSON.parse(localStorage.getItem('saeed_products')||'[]');
+let categories=JSON.parse(localStorage.getItem('saeed_cats')||'[]');
 let deliveryCharge=parseInt(localStorage.getItem('saeed_delivery')||'100')||100;
-let cart=safeParse('saeed_cart',[]);
+let cart=JSON.parse(localStorage.getItem('saeed_cart')||'[]');
 let activeEvent=null, activeCat='All', searchQ='', selectedVariantIdx=-1, currentDetailIdx=-1;
 if(!products.length){ products=[{name:"Lux Soap",price:180,oldPrice:220,cat:"Soap & Shampoo",emoji:"🧼",img:"",desc:"Lux Soft Rose.",stock:100,variants:[]}]; }
 if(!categories.length){ categories=["Atta & Cheni","Dalain","Drinks & Juice","Biscuits & Snacks","Oil & Ghee","Soap & Shampoo","Mobile Accessories","Others"]; }
@@ -172,7 +171,7 @@ function getActiveEventFromState(state){ if(!state) return null; let f=PRESET_EV
 function applyTheme(){
   let dark=localStorage.getItem('saeed_dark_mode')==='true';
   document.body.classList.toggle('dark',dark);
-  let btn=document.getElementById('themeToggle'); if(btn) btn.textContent=dark?'☀':'☾';
+  document.getElementById('themeToggle').textContent=dark?'☀':'☾';
   let root=document.documentElement;
   if(activeEvent){ root.style.setProperty('--accent',activeEvent.primary); root.style.setProperty('--accent2',activeEvent.accent); }
   else { root.style.setProperty('--accent','#315e68'); root.style.setProperty('--accent2','#a45f55'); }
@@ -183,23 +182,19 @@ function getDiscounted(price){ if(!activeEvent) return price; if(activeEvent.typ
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 function lev(a,b){ if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length; let m=[]; for(let i=0;i<=b.length;i++) m[i]=[i]; for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){ for(let j=1;j<=a.length;j++){ m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1)); } } return m[b.length][a.length]; }
 function smartMatch(name,query){ if(!query) return true; let q=query.toLowerCase().trim(); let n=String(name||'').toLowerCase(); if(n.includes(q)) return true; let words=n.split(/[^a-z0-9]+/).filter(Boolean); let qWords=q.split(/[^a-z0-9]+/).filter(Boolean); for(let qw of qWords){ let ok=false; for(let w of words){ if(w.includes(qw)) ok=true; if(lev(w,qw)<=2) ok=true; if(qw.length>=3 && w.startsWith(qw.slice(0,3))) ok=true; } if(!ok) return false; } if(norm(n).includes(norm(q))) return true; return true; }
-let _loading=false;
 async function loadAll(){
-  if(_loading) return; _loading=true;
   if(window.fbDb && window.fbTools){
     try{
       const {doc,getDoc}=window.fbTools;
       let s=await getDoc(doc(window.fbDb,"saeed_data","main"));
-      if(s.exists()){ let d=s.data(); if(d.products && Array.isArray(d.products) && d.products.length>0){ products=d.products; try{localStorage.setItem('saeed_products',JSON.stringify(products));}catch(e){} } if(d.categories && Array.isArray(d.categories) && d.categories.length>0){ categories=d.categories; try{localStorage.setItem('saeed_cats',JSON.stringify(categories));}catch(e){} } if(d.deliveryCharge){ deliveryCharge=d.deliveryCharge; try{localStorage.setItem('saeed_delivery',String(deliveryCharge));}catch(e){} } }
+      if(s.exists()){ let d=s.data(); if(d.products) products=d.products; if(d.categories) categories=d.categories; if(d.deliveryCharge) deliveryCharge=d.deliveryCharge; localStorage.setItem('saeed_products',JSON.stringify(products)); localStorage.setItem('saeed_cats',JSON.stringify(categories)); localStorage.setItem('saeed_delivery',String(deliveryCharge)); }
       let e=await getDoc(doc(window.fbDb,"saeed_data","events"));
-      if(e.exists()){ if(e.data().eventState){ activeEvent=getActiveEventFromState(e.data().eventState); try{localStorage.setItem('saeed_event_state',JSON.stringify(e.data().eventState));}catch(err){} } if(e.data().darkMode!==undefined) localStorage.setItem('saeed_dark_mode',String(e.data().darkMode)); }
-    }catch(err){ console.log('Firebase load fail, local rakha',err); }
+      if(e.exists()){ if(e.data().eventState){ activeEvent=getActiveEventFromState(e.data().eventState); localStorage.setItem('saeed_event_state',JSON.stringify(e.data().eventState)); } if(e.data().darkMode!==undefined) localStorage.setItem('saeed_dark_mode',String(e.data().darkMode)); }
+    }catch(err){}
   }
   try{ let st=JSON.parse(localStorage.getItem('saeed_event_state')||'null'); if(st && !activeEvent) activeEvent=getActiveEventFromState(st); }catch(e){}
   applyTheme(); renderEvents(); renderCats(); renderProducts(); updateCartBar();
-  _loading=false;
 }
-window.__onFbReady=loadAll; if(window.__fbReady) loadAll();
 function renderEvents(){
   let banner=document.getElementById('eventBanner');
   let heroTitle=document.getElementById('heroTitle');
@@ -244,7 +239,7 @@ function addToCart(idx, useDetailVariant){
   let price=getDiscounted(origPrice);
   let found=cart.find(c=>c.name===name && c.price===price);
   if(found) found.qty++; else cart.push({name:name,price:price,origPrice:origPrice,qty:1,img:img,emoji:p.emoji||'📦'});
-  try{localStorage.setItem('saeed_cart',JSON.stringify(cart));}catch(e){} updateCartBar(); showToast(name+' added to cart');
+  localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar(); showToast(name+' added to cart');
 }
 function showToast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1900); }
 function addToCartFromDetail(){ addToCart(currentDetailIdx, true); closeOverlay('detailOverlay'); }
@@ -294,8 +289,8 @@ function renderCart(){
   <button class="order-btn" type="submit">Place Order · Rs ${totalAfter+deliveryCharge}</button><p class="note">Order Admin tak pohanch jayega.</p></form>`;
   document.getElementById('orderForm').addEventListener('submit',placeOrder);
 }
-function changeQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); try{localStorage.setItem('saeed_cart',JSON.stringify(cart));}catch(e){} updateCartBar(); renderCart(); }
-function removeItem(i){ cart.splice(i,1); try{localStorage.setItem('saeed_cart',JSON.stringify(cart));}catch(e){} updateCartBar(); renderCart(); }
+function changeQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar(); renderCart(); }
+function removeItem(i){ cart.splice(i,1); localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar(); renderCart(); }
 async function placeOrder(e){
   e.preventDefault();
   let name=document.getElementById('custName').value.trim(); let phone=document.getElementById('custPhone').value.trim(); let addr=document.getElementById('custAddr').value.trim();
@@ -304,13 +299,13 @@ async function placeOrder(e){
   let id='ORD'+Date.now().toString().slice(-6);
   let total=cart.reduce((a,c)=>a+c.price*c.qty,0)+deliveryCharge;
   orders[id]={id:id,customer:name,phone:phone,address:addr,mapLink:document.getElementById('custLoc').value.trim(),items:cart,total:total,status:'pending',createdAt:Date.now(),event:activeEvent?activeEvent.title:''};
-  try{localStorage.setItem('saeed_orders',JSON.stringify(orders));}catch(err){}
+  localStorage.setItem('saeed_orders',JSON.stringify(orders));
   if(window.fbDb && window.fbTools){ try{ const {doc,setDoc}=window.fbTools; await setDoc(doc(window.fbDb,"saeed_data","orders"), {orders:orders, updatedAt:Date.now()}, {merge:true}); }catch(err){} }
-  cart=[]; try{localStorage.setItem('saeed_cart',JSON.stringify(cart));}catch(e){} updateCartBar();
+  cart=[]; localStorage.setItem('saeed_cart',JSON.stringify(cart)); updateCartBar();
   document.getElementById('cartContent').innerHTML=`<div class="empty"><div style="font-size:48px">🎉</div><h3>Order Place ho gaya!</h3><p>Order ID: ${id}<br>Total: Rs ${total}</p><button class="order-btn" onclick="closeOverlay('cartOverlay');renderProducts()">Continue shopping</button></div>`;
 }
 document.getElementById('year').innerText=new Date().getFullYear();
-applyTheme(); renderCats(); renderProducts(); updateCartBar();
+applyTheme(); loadAll();
 </script>
 </body>
 </html>
